@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "repository": "zhaowenjie817724/uav-av-localization",
+  "release_tag": "data-20261201",
+  "base_url": "https://github.com/zhaowenjie817724/uav-av-localization/releases/download/data-20261201/",
+  "part_bytes": 536870912,
+  "total_bytes": 14671409680,
+  "files": [
+    {
+      "path": "AVQ/all_drone_noises.zip",
+      "bytes": 60045688,
+      "sha256": "b81005ad1de6df28478e1d1259cc6097cc8240e4c3a00e8237b2df3aca65e329",
+      "md5": "d92ba84946d91e81422ff29ab49fe4ac",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "AVQ--all_drone_noises.zip",
+          "bytes": 60045688,
+          "sha256": "b81005ad1de6df28478e1d1259cc6097cc8240e4c3a00e8237b2df3aca65e329"
+        }
+      ]
+    },
+    {
+      "path": "AVQ-flight/avq.zip",
+      "bytes": 2086619123,
+      "sha256": "aca8373ffb3c4f389287e8274228021aa54c63ea92036b846776b93718012be4",
+      "md5": "6c828e16e8a6eb32efa11d8c6403ff35",
+      "published_md5_verified": false,
+      "parts": [
+        {
+          "name": "AVQ-flight--avq.zip.part001",
+          "bytes": 536870912,
+          "sha256": "b95889c11907b39a2d5472f3e9ac6d0f5110cc9222f53c20fff0472f9558c9dc"
+        },
+        {
+          "name": "AVQ-flight--avq.zip.part002",
+          "bytes": 536870912,
+          "sha256": "2c5947817a52d9468e8df5f5c57127b27d6aa7c42086cef2eecce4de321370fc"
+        },
+        {
+          "name": "AVQ-flight--avq.zip.part003",
+          "bytes": 536870912,
+          "sha256": "7c6f3413ce739b3cdb25d68c54cc3d4f35d09c0b0add3da69d68bdfe100fce18"
+        },
+        {
+          "name": "AVQ-flight--avq.zip.part004",
+          "bytes": 476006387,
+          "sha256": "1df63f8497114f8186b93947895fa3588f4a31f86fbfba6dea54d106e4e555d1"
+        }
+      ]
+    },
+    {
+      "path": "AVQ-flight/avq.zip.receipt.json",
+      "bytes": 884,
+      "sha256": "98194b8f1483f315a3744849d1fa49f5b6c3e3280906ae17c5d294b3022200d6",
+      "md5": "719476d14d8e4e49fe43f4dcb1803a2c",
+      "published_md5_verified": false,
+      "parts": [
+        {
+          "name": "AVQ-flight--avq.zip.receipt.json",
+          "bytes": 884,
+          "sha256": "98194b8f1483f315a3744849d1fa49f5b6c3e3280906ae17c5d294b3022200d6"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/foa_dev.zip",
+      "bytes": 3406085425,
+      "sha256": "b8a4a51409982bd567529f06bd37399f6b404cdf035cb7adce52eb32d12bc81b",
+      "md5": "316b834ee6393c22862c314cc3c7ebb0",
+      "published_md5_verified": false,
+      "parts": [
+        {
+          "name": "STARSS23--foa_dev.zip.part001",
+          "bytes": 536870912,
+          "sha256": "3344cc6da93b87c5c96f595e8f942ce097918e9f8e48ef1c8bec0ef3d88e5ca3"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part002",
+          "bytes": 536870912,
+          "sha256": "72c636838169269edc7c9c65c4e224c696dfe27e13320207e2b5eac2a368e0fa"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part003",
+          "bytes": 536870912,
+          "sha256": "49a16530d828a64504656ad4209982bba1f2830f6e45bbbaab7521d704691d60"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part004",
+          "bytes": 536870912,
+          "sha256": "c4f093ecf5564d864d20fe16b309bd7d2f094767429f484131e5f3b7f9c8170c"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part005",
+          "bytes": 536870912,
+          "sha256": "068953a4b223eaac5c3f7f1c16c4eaf4b176c54f3c5e01e2e2b9b96bccc8ac5e"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part006",
+          "bytes": 536870912,
+          "sha256": "374e881a84e7520abc2f391446d30024593a5d5f8dd6738736d0f24265734f60"
+        },
+        {
+          "name": "STARSS23--foa_dev.zip.part007",
+          "bytes": 184859953,
+          "sha256": "ee1d09ac9100e2e8a2965409ac405279637ae467956d33eb11d9b3622bc1ae1c"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/foa_eval.zip",
+      "bytes": 1643937003,
+      "sha256": "fbefde758a9f9e945f891ed5fabd71075ab5387287dbee94934e7c4ecfdf5b1c",
+      "md5": "7caa61bb6ea997f5bfac5b20177f505a",
+      "published_md5_verified": false,
+      "parts": [
+        {
+          "name": "STARSS23--foa_eval.zip.part001",
+          "bytes": 536870912,
+          "sha256": "a346cf8eabb181483b0a2974eb8079a6d011103d17d35dd3801ffa682020f4b3"
+        },
+        {
+          "name": "STARSS23--foa_eval.zip.part002",
+          "bytes": 536870912,
+          "sha256": "8c256134f009687bbab0cb87f88c3dce97fc5ea3c830e4ec4f1bd5889f4f6bb1"
+        },
+        {
+          "name": "STARSS23--foa_eval.zip.part003",
+          "bytes": 536870912,
+          "sha256": "e72383756818a63f6a8110fde38f162a391295c29022b8edbbb82226260d36e4"
+        },
+        {
+          "name": "STARSS23--foa_eval.zip.part004",
+          "bytes": 33324267,
+          "sha256": "35bc7950217fa8a3fc7e80260bd52c208025264e0c6ef9d1fa87049b8713fdeb"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/LICENSE",
+      "bytes": 1194,
+      "sha256": "af4138d4fe3ccd91970f7ac1f22ae3f513ac570468a26f0f516540b5443b8745",
+      "md5": "1c11108eda7c915172b10c48276cc189",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23--LICENSE",
+          "bytes": 1194,
+          "sha256": "af4138d4fe3ccd91970f7ac1f22ae3f513ac570468a26f0f516540b5443b8745"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/metadata_dev.zip",
+      "bytes": 1165845,
+      "sha256": "2fa848545a520b4a9d490459de7f079aa49ae16daf0affc859c016f5146981d6",
+      "md5": "e73af95a6d5f3f7e009ac6a70804f44a",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23--metadata_dev.zip",
+          "bytes": 1165845,
+          "sha256": "2fa848545a520b4a9d490459de7f079aa49ae16daf0affc859c016f5146981d6"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/mic_dev.zip",
+      "bytes": 3370049004,
+      "sha256": "771b2debf6f210da92f91357f1b072602b266eabf04a79a36a086e929553f8b7",
+      "md5": "06967bcc8def1580c2425fabc311dbd2",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23--mic_dev.zip.part001",
+          "bytes": 536870912,
+          "sha256": "0daae5cf2c51ffbe492c2d4335acdb6a35b386a34077d11da823e32f4ee9489e"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part002",
+          "bytes": 536870912,
+          "sha256": "999405cba7ce13b7fe756069e29f6735413fa27546f33fcea6557bf7776fc916"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part003",
+          "bytes": 536870912,
+          "sha256": "8a36e8794ac7abbd72cf20a313fe975af1dc19216347ed0e03f9c5cb09989b99"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part004",
+          "bytes": 536870912,
+          "sha256": "5cc7bba9c615e17867266cdb15662bb2f87a3bb6109c1d5e45d6e2509145c823"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part005",
+          "bytes": 536870912,
+          "sha256": "be832c03ed0649c4c5962e5ea26028c8a97a6c037467a2c12e713336b3a1e7c2"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part006",
+          "bytes": 536870912,
+          "sha256": "65a8aadfda6538c416f209671a4fb05c46061fbb235bde6617a1ed76f0feaeaf"
+        },
+        {
+          "name": "STARSS23--mic_dev.zip.part007",
+          "bytes": 148823532,
+          "sha256": "bcd3214ab2cc41494598288c7e804af98448a6fcf913c253339109ba44a11e26"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/README.md",
+      "bytes": 28707,
+      "sha256": "9401015b18d0bbb2214668f0fc5a49f82005124d036808b284ccd27678c21716",
+      "md5": "bbfde2b9d0e47c7dafd3cbc92107c920",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23--README.md",
+          "bytes": 28707,
+          "sha256": "9401015b18d0bbb2214668f0fc5a49f82005124d036808b284ccd27678c21716"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23/video_dev.zip",
+      "bytes": 4102871214,
+      "sha256": "997ed5e12dff90b465674e5605dd77ae6bf832d7301082f824080dc72b2f87ec",
+      "md5": "b92295e162600adb545ed99bdc0a9c76",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23--video_dev.zip.part001",
+          "bytes": 536870912,
+          "sha256": "3071af8fd351ffad2d0cb44a63f2f4841f1e92b5c60fc24974427c22ea150d3a"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part002",
+          "bytes": 536870912,
+          "sha256": "43d94dbec25bfab671c5927c7045ce3f5d87874445ee61a128a3991a626f8a28"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part003",
+          "bytes": 536870912,
+          "sha256": "940585d868157002254a32f10ecad72fb0f768313ff30c96754a030e58eb719d"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part004",
+          "bytes": 536870912,
+          "sha256": "c864a41d54d2a150c91345b234f879a43890b2d5b5cd3196da08d4caeb847878"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part005",
+          "bytes": 536870912,
+          "sha256": "3637aaec935a435f16e90e54084f560115c2c8fd93501d28de89a750aad85b81"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part006",
+          "bytes": 536870912,
+          "sha256": "bf3ea35ea1342e612865593dfa71c5dbd07d8e6da9160138c870edb66abf136d"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part007",
+          "bytes": 536870912,
+          "sha256": "5ee071ae63174e5d753ab2c3bbee110a944cb9268874701beff1c9a647a469f2"
+        },
+        {
+          "name": "STARSS23--video_dev.zip.part008",
+          "bytes": 344774830,
+          "sha256": "84676e8826778a3e8436850e6fd94f6ad25917ccb3195442507d2eeb2fb17058"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23-eval/metadata_eval.zip",
+      "bytes": 573735,
+      "sha256": "80fc3f07855efd3aa1b244e3e738b99d77742b9a509de3d0f1c6ec46fcde4d56",
+      "md5": "a35720627712f45d67cc7f59b3724087",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23-eval--metadata_eval.zip",
+          "bytes": 573735,
+          "sha256": "80fc3f07855efd3aa1b244e3e738b99d77742b9a509de3d0f1c6ec46fcde4d56"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23-eval/metadata_eval_map_to_original_filenames.txt",
+      "bytes": 3284,
+      "sha256": "7e98c7a64e132c20b3aaa8a95ba179b4aedc671e0ea1e1da8e8c32b8cac63c64",
+      "md5": "73f23d23c54aea0ae4b9f3ae959029d7",
+      "published_md5_verified": true,
+      "parts": [
+        {
+          "name": "STARSS23-eval--metadata_eval_map_to_original_filenames.txt",
+          "bytes": 3284,
+          "sha256": "7e98c7a64e132c20b3aaa8a95ba179b4aedc671e0ea1e1da8e8c32b8cac63c64"
+        }
+      ]
+    },
+    {
+      "path": "STARSS23-v1.2/README.md",
+      "bytes": 28574,
+      "sha256": "4e89773e71c28f9b9d18d102ef3adeca171a30d70e2a0aefaadbc16e5c207f7e",
+      "md5": "c30b4d366c7f39639df901f4414a805e",
+      "published_md5_verified": false,
+      "parts": [
+        {
+          "name": "STARSS23-v1.2--README.md",
+          "bytes": 28574,
+          "sha256": "4e89773e71c28f9b9d18d102ef3adeca171a30d70e2a0aefaadbc16e5c207f7e"
+        }
+      ]
+    }
+  ]
+}
