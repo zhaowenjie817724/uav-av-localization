@@ -1,0 +1,32 @@
+name: Archive verified raw data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-raw-data-20261201
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        archive:
+          - STARSS23/foa_dev.zip
+          - STARSS23/foa_eval.zip
+          - STARSS23/mic_dev.zip
+          - STARSS23/video_dev.zip
+          - AVQ-flight/avq.zip
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact original and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/archive_raw_data.py --archive "${{ matrix.archive }}"

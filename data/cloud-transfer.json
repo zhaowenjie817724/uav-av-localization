@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "STARSS23/foa_dev.zip": "https://zenodo.org/api/records/7880637/files/foa_dev.zip/content",
+    "STARSS23/foa_eval.zip": "https://zenodo.org/api/records/7880637/files/foa_eval.zip/content",
+    "STARSS23/mic_dev.zip": "https://zenodo.org/api/records/7880637/files/mic_dev.zip/content",
+    "STARSS23/video_dev.zip": "https://zenodo.org/api/records/7880637/files/video_dev.zip/content",
+    "AVQ-flight/avq.zip": "https://webspace.eecs.qmul.ac.uk/lin.wang/download/avq.zip"
+  },
+  "asset_names": [
+    "AVQ-flight--avq.zip.part001",
+    "AVQ-flight--avq.zip.part002",
+    "AVQ-flight--avq.zip.part003",
+    "AVQ-flight--avq.zip.part004",
+    "STARSS23--foa_dev.zip.part001",
+    "STARSS23--foa_dev.zip.part002",
+    "STARSS23--foa_dev.zip.part003",
+    "STARSS23--foa_dev.zip.part004",
+    "STARSS23--foa_dev.zip.part005",
+    "STARSS23--foa_dev.zip.part006",
+    "STARSS23--foa_dev.zip.part007",
+    "STARSS23--foa_eval.zip.part001",
+    "STARSS23--foa_eval.zip.part002",
+    "STARSS23--foa_eval.zip.part003",
+    "STARSS23--mic_dev.zip.part001",
+    "STARSS23--mic_dev.zip.part002",
+    "STARSS23--mic_dev.zip.part003",
+    "STARSS23--mic_dev.zip.part004",
+    "STARSS23--mic_dev.zip.part005",
+    "STARSS23--mic_dev.zip.part006",
+    "STARSS23--mic_dev.zip.part007",
+    "STARSS23--video_dev.zip.part004",
+    "STARSS23--video_dev.zip.part005",
+    "STARSS23--video_dev.zip.part006",
+    "STARSS23--video_dev.zip.part007",
+    "STARSS23--video_dev.zip.part008"
+  ]
+}
