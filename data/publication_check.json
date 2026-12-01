@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-01T14:11:43.218452+00:00",
+  "source_files": 299,
+  "original_payload_hashes_verified": 1019,
+  "result_recomputation_checks": 22,
+  "delivery_checks": 11,
+  "download_restore_tests_passed": 8,
+  "real_archive_offline_restore_verified": "AVQ/all_drone_noises.zip; 60,045,688 bytes; SHA-256 matched",
+  "raw_files": 13,
+  "raw_bytes": 14671409680,
+  "raw_parts": 38,
+  "publisher_md5_verified_files": 8,
+  "release_assets_verified": 41,
+  "remote_verification": "Every asset matched GitHub's uploaded state, size and server-computed SHA-256 digest.",
+  "cloud_transfer_run": "https://github.com/zhaowenjie817724/uav-av-localization/actions/runs/46663987538",
+  "existing_test_receipt": {
+    "passed": 80,
+    "deselected_cache_dependent": 1,
+    "rerun_for_this_upload": false
+  },
+  "training_rerun_for_this_upload": false
+}

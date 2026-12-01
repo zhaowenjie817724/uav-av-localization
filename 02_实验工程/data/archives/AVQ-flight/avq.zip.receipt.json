@@ -1,0 +1,22 @@
+{
+  "url": "https://webspace.eecs.qmul.ac.uk/lin.wang/download/avq.zip",
+  "size": 2086619123,
+  "md5": "6c828e16e8a6eb32efa11d8c6403ff35",
+  "sha256": "aca8373ffb3c4f389287e8274228021aa54c63ea92036b846776b93718012be4",
+  "response_headers": {
+    "Date": "Fri, 27 Nov 2026 13:43:22 GMT",
+    "Server": "Apache",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=15768000",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Last-Modified": "Thu, 02 Mar 2023 20:40:18 GMT",
+    "ETag": "\"7c5f47f3-5f5f0d6305080\"",
+    "Accept-Ranges": "bytes",
+    "Content-Length": "2086619123",
+    "Connection": "close",
+    "Content-Type": "application/zip"
+  },
+  "received_at_utc": "2026-11-27T13:47:38.641772+00:00",
+  "seconds": 257.1100000000006,
+  "note": "No publisher checksum exists for this file; the digests describe the bytes received."
+}
