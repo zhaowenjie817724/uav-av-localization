@@ -1,0 +1,42 @@
+name: Archive verified data parts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-raw-data-20261201
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      assets: ${{ steps.manifest.outputs.assets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: manifest
+        run: |
+          python - <<'PY'
+          import json, os
+          data = json.load(open('data/cloud-transfer.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('assets=' + json.dumps(data['asset_names']) + '\n')
+          PY
+  archive:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        asset: ${{ fromJson(needs.plan.outputs.assets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve original bytes and verify the complete part
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/archive_data_part.py --asset "${{ matrix.asset }}"

@@ -33,5 +33,32 @@
     "STARSS23--video_dev.zip.part006",
     "STARSS23--video_dev.zip.part007",
     "STARSS23--video_dev.zip.part008"
-  ]
+  ],
+  "range_sources": {
+    "STARSS23/foa_dev.zip": {
+      "url": "https://huggingface.co/datasets/cssen/audio_visual_starss23_son/resolve/b588a65211c73b0d556d7827b587801d7297a422/7880637.zip",
+      "offset": 3733194405,
+      "size": 3406085425
+    },
+    "STARSS23/foa_eval.zip": {
+      "url": "https://huggingface.co/datasets/cssen/audio_visual_starss23_son/resolve/b588a65211c73b0d556d7827b587801d7297a422/7880637.zip",
+      "offset": 10509329005,
+      "size": 1643937003
+    },
+    "STARSS23/mic_dev.zip": {
+      "url": "https://huggingface.co/datasets/cssen/audio_visual_starss23_son/resolve/b588a65211c73b0d556d7827b587801d7297a422/7880637.zip",
+      "offset": 7139279915,
+      "size": 3370049004
+    },
+    "STARSS23/video_dev.zip": {
+      "url": "https://huggingface.co/datasets/cssen/audio_visual_starss23_son/resolve/b588a65211c73b0d556d7827b587801d7297a422/7880637.zip",
+      "offset": 12153294885,
+      "size": 4102871214
+    },
+    "AVQ-flight/avq.zip": {
+      "url": "https://webspace.eecs.qmul.ac.uk/lin.wang/download/avq.zip",
+      "offset": 0,
+      "size": 2086619123
+    }
+  }
 }
