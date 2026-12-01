@@ -1,0 +1,19 @@
+{
+  "status": "sealed",
+  "recorded_at_utc": "2026-11-27T06:22:49.263921+00:00",
+  "reason": "Open-Vocabulary SELD (published weights, FOA) inferred on all 79 evaluation recordings; clean and occlusion trajectories sealed before any evaluation label was obtained.",
+  "evidence": [
+    {
+      "file": "../20261127-strong/eval/tracks.json",
+      "sha256": "ec5898ec9cff64122dbc492ce7013d5a930687828c4cec92c3bd7c410ad7e6ba"
+    },
+    {
+      "file": "../20261127-strong/freeze.json",
+      "sha256": "857c4d4b68cb88fb28a18d1e07d692d0697473cac62d1876d4f954072eb9ab6f"
+    },
+    {
+      "file": "../20261127-strong/upstream-check/comparison.json",
+      "sha256": "06cf99ae5dd6b97e28f5b77a177b916f2b2ced571aa94bc46cc2cae1281ac439"
+    }
+  ]
+}

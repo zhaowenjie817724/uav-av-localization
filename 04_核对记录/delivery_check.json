@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-01T13:26:31.459261+00:00",
+  "checks": [
+    {
+      "check": "交付文件哈希",
+      "passed": true,
+      "files": 1019,
+      "missing": [],
+      "changed": []
+    },
+    {
+      "check": "原科学代码未改写",
+      "passed": true,
+      "sources": 299,
+      "connection_templates": [
+        "outputs/experiments/20261127-optimize/access_probe.py",
+        "outputs/experiments/20261126-confirm-ops/r.sh",
+        "outputs/experiments/20261126-confirm-ops/pull.sh"
+      ],
+      "unexpected": []
+    },
+    {
+      "check": "原实验代码与配置哈希记录",
+      "passed": true,
+      "references": 60,
+      "failed": []
+    },
+    {
+      "check": "Python 语法",
+      "passed": true,
+      "files": 220,
+      "errors": [],
+      "legacy_escape_warnings": 1
+    },
+    {
+      "check": "JSON 格式",
+      "passed": true,
+      "files": 77,
+      "errors": []
+    },
+    {
+      "check": "Source note present",
+      "passed": true
+    },
+    {
+      "check": "交付内容中的敏感字面量模式检查",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "check": "论文图表数据与实验结果对应",
+      "passed": true,
+      "snapshots": 20,
+      "mismatches": []
+    },
+    {
+      "check": "图表程序重新生成",
+      "passed": true,
+      "tables": 6,
+      "figures": 4
+    },
+    {
+      "check": "逐帧结果重算",
+      "passed": true,
+      "checks": 22
+    },
+    {
+      "check": "现有测试",
+      "passed": true,
+      "tests": 80,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 1
+    }
+  ]
+}

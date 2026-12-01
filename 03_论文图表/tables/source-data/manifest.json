@@ -1,0 +1,103 @@
+{
+  "sources": {
+    "effects": {
+      "source_relative_to_experiments": "20261128-v4/eval/effects.csv",
+      "snapshot": "20261128-v4/eval/effects.csv",
+      "sha256": "76bc5800263d19b1385ec1b9c72b688a32242d950885d330248721e47ac161c5",
+      "rows": 6
+    },
+    "levels": {
+      "source_relative_to_experiments": "20261127-optimize/eval/recordings.csv",
+      "snapshot": "20261127-optimize/eval/recordings.csv",
+      "sha256": "ed2388d72d20caff581d14d1ba3f8b8a52e9ac8cb3873030791790e540ba3563",
+      "rows": 11680
+    },
+    "strong": {
+      "source_relative_to_experiments": "20261127-strong/eval/recordings.csv",
+      "snapshot": "20261127-strong/eval/recordings.csv",
+      "sha256": "759b33b3bafa5fa12f4627582f8f2cd50b6da51a51b8b5a72f159433daed9f7e",
+      "rows": 1168
+    },
+    "noise": {
+      "source_relative_to_experiments": "20261127-local/strong-noise/eval/recordings.csv",
+      "snapshot": "20261127-local/strong-noise/eval/recordings.csv",
+      "sha256": "b2ffc57c29e7868459bea1fb2d32004ac2ac27cd95c03523ad93e0c6811bb728",
+      "rows": 1168
+    },
+    "detector": {
+      "source_relative_to_experiments": "20261128-ops/eval-diagnostics/detector_agnostic_eval.csv",
+      "snapshot": "20261128-ops/eval-diagnostics/detector_agnostic_eval.csv",
+      "sha256": "77f2c40065e5aa8e96a929428ae7da3d9c42aaa1abe2203df9bf26c89feb2880",
+      "rows": 12
+    },
+    "calibration": {
+      "source_relative_to_experiments": "20261128-ops/eval-diagnostics/fedcrc_frame_vs_room.csv",
+      "snapshot": "20261128-ops/eval-diagnostics/fedcrc_frame_vs_room.csv",
+      "sha256": "0001a5865d365f1dfa9492ef3f422901f00019a384fc589d7b0eeca9ead0f976",
+      "rows": 48
+    },
+    "summary": {
+      "source_relative_to_experiments": "20261128-fedcrc/eval/uncertainty-summary.csv",
+      "snapshot": "20261128-fedcrc/eval/uncertainty-summary.csv",
+      "sha256": "73d250ccaf92bfeeb0355ab76869c53e326cd2905b1fa8956497f3ffb4eb29fe",
+      "rows": 36
+    },
+    "by_condition": {
+      "source_relative_to_experiments": "20261128-fedcrc/eval/uncertainty-by-condition.csv",
+      "snapshot": "20261128-fedcrc/eval/uncertainty-by-condition.csv",
+      "sha256": "7958c879e5ae9edbf60e862281b505d3ae0b5af2243cae0d6daaec97675ff02e",
+      "rows": 252
+    },
+    "width": {
+      "source_relative_to_experiments": "20261128-fedcrc/ablations/paired_width_eval.csv",
+      "snapshot": "20261128-fedcrc/ablations/paired_width_eval.csv",
+      "sha256": "7b511bd2f959b8f52728067f1142ecd608ee1eaded5855ab5056796bda04db27",
+      "rows": 15
+    },
+    "communication": {
+      "source_relative_to_experiments": "20261128-fedcrc/ablations/quantization_comm.csv",
+      "snapshot": "20261128-fedcrc/ablations/quantization_comm.csv",
+      "sha256": "5e39020ebc4775b7217163102dad21be6c68ed7bdd19180a179e82fd2bff220f",
+      "rows": 84
+    },
+    "ablation": {
+      "source_relative_to_experiments": "20261128-ops/eval-diagnostics/eval_classical_ablation.csv",
+      "snapshot": "20261128-ops/eval-diagnostics/eval_classical_ablation.csv",
+      "sha256": "841bf611e7b3cd75d03b6a039289c0396ed5f781980632e1b733a4d2ecc89a40",
+      "rows": 32
+    }
+  },
+  "table_sources": {
+    "comparisons.tex": [
+      "effects"
+    ],
+    "performance.tex": [
+      "levels",
+      "strong",
+      "noise",
+      "detector"
+    ],
+    "calibration.tex": [
+      "calibration",
+      "summary",
+      "by_condition"
+    ],
+    "width.tex": [
+      "width"
+    ],
+    "communication.tex": [
+      "communication"
+    ],
+    "ablation.tex": [
+      "ablation"
+    ]
+  },
+  "aggregation": {
+    "performance": "Seed means within recording, then equally weighted recordings; each estimator uses its own valid frames.",
+    "comparisons": "Paired recording-equal effects; whole-room sign flips and inverted 95% intervals.",
+    "calibration": "Equal conditions and recordings within room, then equal rooms; noise uses condition-specific calibration.",
+    "width": "Recording-equal paired differences; whole-room sign flips. The same nominal target does not imply identical observed coverage.",
+    "communication": "Encoded risk-vector bytes per room, estimator, nominal level and scope; excludes transport and cryptographic overhead.",
+    "ablation": "Unperturbed condition. Delta is G+V minus the comparator, preserving the source comparison direction."
+  }
+}

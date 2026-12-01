@@ -1,0 +1,20 @@
+{
+  "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1",
+    "pytest": "9.0.2",
+    "matplotlib": "3.10.8",
+    "Pillow": "10.4.0",
+    "timm": "0.5.4",
+    "librosa": "1.0.1",
+    "soundfile": "0.12.1",
+    "opencv-python": "4.12.0.88",
+    "opencv-python-headless": "5.0.0.93"
+  },
+  "note": "Actual review environment, not a shared lockfile for both upstream model environments."
+}

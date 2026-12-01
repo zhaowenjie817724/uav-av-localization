@@ -1,0 +1,33 @@
+{
+  "reproduction": {
+    "fold4_room2_mix001": {
+      "activity": 0.0,
+      "vector": 0.0,
+      "similarity": 0.0
+    },
+    "fold4_room8_mix001": {
+      "activity": 0.0,
+      "vector": 0.0,
+      "similarity": 0.0
+    }
+  },
+  "plane_wave": {
+    "60.0": {
+      "active_label_frames": 400,
+      "frames": 400,
+      "median_error_deg": 7.831166387116877,
+      "within_15_deg_pct": 100.0
+    },
+    "-120.0": {
+      "active_label_frames": 400,
+      "frames": 400,
+      "median_error_deg": 3.4572722721510853,
+      "within_15_deg_pct": 100.0
+    }
+  },
+  "ratio": {
+    "recording": "fold4_room2_mix001",
+    "nominal_db": 15.0,
+    "realised_db": 14.999999988419594
+  }
+}

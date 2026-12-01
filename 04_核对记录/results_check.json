@@ -1,0 +1,416 @@
+{
+  "passed": true,
+  "generated_utc": "2026-12-01T13:25:23.104317+00:00",
+  "summary": {
+    "recordings": 79,
+    "rooms": 7,
+    "eligible_recordings": 73,
+    "official_annotation_bins_100ms": 64901,
+    "eligible_frames_per_condition": {
+      "both": 32449,
+      "clean": 32449,
+      "noise": 32449,
+      "occlusion": 32449
+    },
+    "source_files": 299,
+    "prediction_files": 474,
+    "point_metric_rows": 14016,
+    "uncertainty_rows": 18396,
+    "primary_effect": {
+      "comparison": "1 strong network + equal candidates vs strong network, rotor noise",
+      "rooms": 7,
+      "point": -4.15493295863314,
+      "p": 0.03125,
+      "low": -8.786603983694837,
+      "high": -1.2994896920287056,
+      "min_p": 0.015625,
+      "boot_low": -6.9215677346637285,
+      "boot_high": -1.6806427010263119,
+      "recordings": 73,
+      "rooms_negative": 6,
+      "rooms_positive": 1,
+      "status": "confirmatory",
+      "confirmed": true
+    },
+    "strong_levels": [
+      {
+        "condition": "both",
+        "estimator": "S/baseline",
+        "mae_deg": 31.474854925887733,
+        "hit15_pct": 56.074259237314145,
+        "gross30_pct": 26.820161591180153
+      },
+      {
+        "condition": "both",
+        "estimator": "S/stack_audio",
+        "mae_deg": 30.605282115062703,
+        "hit15_pct": 57.18122570891163,
+        "gross30_pct": 25.329592510162477
+      },
+      {
+        "condition": "both",
+        "estimator": "S/stack_multi",
+        "mae_deg": 28.86239188676348,
+        "hit15_pct": 64.0255696793572,
+        "gross30_pct": 24.522665889950847
+      },
+      {
+        "condition": "both",
+        "estimator": "S/weighted",
+        "mae_deg": 29.11430173372053,
+        "hit15_pct": 63.185600433969505,
+        "gross30_pct": 24.896013268985616
+      },
+      {
+        "condition": "clean",
+        "estimator": "S/baseline",
+        "mae_deg": 24.29679012207571,
+        "hit15_pct": 61.7124160943639,
+        "gross30_pct": 19.517601350469036
+      },
+      {
+        "condition": "clean",
+        "estimator": "S/stack_audio",
+        "mae_deg": 24.164227506828077,
+        "hit15_pct": 62.26722585732142,
+        "gross30_pct": 19.130862909004538
+      },
+      {
+        "condition": "clean",
+        "estimator": "S/stack_multi",
+        "mae_deg": 22.258913318499918,
+        "hit15_pct": 69.48554568627051,
+        "gross30_pct": 19.08796614171848
+      },
+      {
+        "condition": "clean",
+        "estimator": "S/weighted",
+        "mae_deg": 24.91651913267764,
+        "hit15_pct": 68.0142200876361,
+        "gross30_pct": 19.823215637278597
+      },
+      {
+        "condition": "noise",
+        "estimator": "S/baseline",
+        "mae_deg": 31.474854925887733,
+        "hit15_pct": 56.074259237314145,
+        "gross30_pct": 26.820161591180153
+      },
+      {
+        "condition": "noise",
+        "estimator": "S/stack_audio",
+        "mae_deg": 30.605282115062703,
+        "hit15_pct": 57.18122570891163,
+        "gross30_pct": 25.329592510162477
+      },
+      {
+        "condition": "noise",
+        "estimator": "S/stack_multi",
+        "mae_deg": 27.319921967254594,
+        "hit15_pct": 65.48610699939267,
+        "gross30_pct": 23.746422434375024
+      },
+      {
+        "condition": "noise",
+        "estimator": "S/weighted",
+        "mae_deg": 28.056153294697413,
+        "hit15_pct": 64.62844669408312,
+        "gross30_pct": 24.111551460753436
+      },
+      {
+        "condition": "occlusion",
+        "estimator": "S/baseline",
+        "mae_deg": 24.29679012207571,
+        "hit15_pct": 61.7124160943639,
+        "gross30_pct": 19.517601350469036
+      },
+      {
+        "condition": "occlusion",
+        "estimator": "S/stack_audio",
+        "mae_deg": 24.164227506828077,
+        "hit15_pct": 62.26722585732142,
+        "gross30_pct": 19.130862909004538
+      },
+      {
+        "condition": "occlusion",
+        "estimator": "S/stack_multi",
+        "mae_deg": 23.408982404754862,
+        "hit15_pct": 67.7228998395979,
+        "gross30_pct": 19.899430711196594
+      },
+      {
+        "condition": "occlusion",
+        "estimator": "S/weighted",
+        "mae_deg": 26.016149896031845,
+        "hit15_pct": 66.27487517026094,
+        "gross30_pct": 20.87542849701804
+      }
+    ],
+    "fedcrc_80_pooled": [
+      {
+        "estimator": "S/stack_multi",
+        "calibration": "fed_crc",
+        "nominal": 0.8,
+        "rooms": 7,
+        "coverage": 0.8187248655624985,
+        "min_room_coverage": 0.6180155835677877,
+        "width_deg": 60.186985331704236
+      }
+    ],
+    "fedcrc_80_noise": [
+      {
+        "estimator": "S/stack_multi",
+        "scope_kind": "cond",
+        "calibration": "fed_crc",
+        "nominal": 0.8,
+        "condition": "noise",
+        "rooms": 7,
+        "coverage": 0.8256932721822874,
+        "min_room_coverage": 0.6421822270030582,
+        "width_deg": 69.87676858791745
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "交付副本与 SHA-256 清单",
+      "passed": true,
+      "files": 1019,
+      "mismatched": []
+    },
+    {
+      "check": "逐帧预测与原实验 tracks.json",
+      "passed": true,
+      "files": 474,
+      "layers": 6
+    },
+    {
+      "check": "官方标注校验和与格式",
+      "passed": true,
+      "recordings": 79,
+      "rooms": 7,
+      "layout": "development"
+    },
+    {
+      "check": "各层预测帧对齐及校准乘子计算",
+      "passed": true,
+      "scaled_arrays": 5688,
+      "max_absolute_error": 0.0
+    },
+    {
+      "check": "v3：全部逐录制点指标",
+      "passed": true,
+      "rows": 11680,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "n_target": 0.0,
+        "output_coverage_pct": 0.0,
+        "n_scored": 0.0,
+        "mae_deg": 0.0,
+        "hit15_pct": 0.0,
+        "gross30_pct": 0.0,
+        "hit15open_pct": 0.0,
+        "median_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "strong：全部逐录制点指标",
+      "passed": true,
+      "rows": 1168,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "n_target": 0.0,
+        "n_scored": 0.0,
+        "mae_deg": 0.0,
+        "hit15_pct": 0.0,
+        "gross30_pct": 0.0,
+        "hit15open_pct": 0.0,
+        "median_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "strong：录制等权绝对水平",
+      "passed": true,
+      "rows": 16,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "mae_deg": 0.0,
+        "hit15_pct": 0.0,
+        "gross30_pct": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "noise：全部逐录制点指标",
+      "passed": true,
+      "rows": 1168,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "n_target": 0.0,
+        "n_scored": 0.0,
+        "mae_deg": 0.0,
+        "hit15_pct": 0.0,
+        "gross30_pct": 0.0,
+        "hit15open_pct": 0.0,
+        "median_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "noise：录制等权绝对水平",
+      "passed": true,
+      "rows": 16,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "mae_deg": 0.0,
+        "hit15_pct": 0.0,
+        "gross30_pct": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "最终 6 项比较：逐录制配对差",
+      "passed": true,
+      "rows": 438,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "n": 0.0,
+        "delta_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "比较 1：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.03125,
+      "archived_algorithm_p": 0.03125
+    },
+    {
+      "check": "比较 2：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.28125,
+      "archived_algorithm_p": 0.28125
+    },
+    {
+      "check": "比较 3：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.03125,
+      "archived_algorithm_p": 0.03125
+    },
+    {
+      "check": "比较 4：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.078125,
+      "archived_algorithm_p": 0.078125
+    },
+    {
+      "check": "比较 5：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.21875,
+      "archived_algorithm_p": 0.21875
+    },
+    {
+      "check": "比较 6：独立枚举房间符号翻转 p 值",
+      "passed": true,
+      "enumerated_patterns": 128,
+      "brute_p": 0.15625,
+      "archived_algorithm_p": 0.15625
+    },
+    {
+      "check": "最终 6 项比较：效应、区间、p 值及顺序检验",
+      "passed": true,
+      "rows": 6,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "rooms": 0.0,
+        "point": 0.0,
+        "p": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "min_p": 0.0,
+        "boot_low": 0.0,
+        "boot_high": 0.0,
+        "recordings": 0.0,
+        "rooms_negative": 0.0,
+        "rooms_positive": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "Fed-CRC：全部逐录制覆盖率及弧宽",
+      "passed": true,
+      "rows": 18396,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "n": 0.0,
+        "coverage": 0.0,
+        "width_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "Fed-CRC：房间与条件汇总",
+      "passed": true,
+      "rows": 1764,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "coverage": 0.0,
+        "width_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "Fed-CRC：分条件房间等权指标",
+      "passed": true,
+      "rows": 252,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "rooms": 0.0,
+        "coverage": 0.0,
+        "min_room_coverage": 0.0,
+        "width_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "Fed-CRC：四条件综合指标",
+      "passed": true,
+      "rows": 36,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "rooms": 0.0,
+        "coverage": 0.0,
+        "min_room_coverage": 0.0,
+        "width_deg": 0.0
+      },
+      "mismatched": {}
+    },
+    {
+      "check": "Fed-CRC：配对弧宽差及统计区间",
+      "passed": true,
+      "rows": 15,
+      "absolute_tolerance": 1e-09,
+      "max_absolute_errors": {
+        "multi_coverage": 1.1102230246251565e-16,
+        "multi_width_deg": 3.552713678800501e-15,
+        "audio_coverage": 0.0,
+        "audio_width_deg": 0.0,
+        "delta_width_deg": 3.552713678800501e-15,
+        "ci_low": 1.4210854715202004e-14,
+        "ci_high": 1.199040866595169e-14,
+        "p": 0.0,
+        "rooms_narrowed": 0.0,
+        "rooms": 0.0
+      },
+      "mismatched": {}
+    }
+  ],
+  "scope": "Archived predictions and official labels; no model retraining or inference from raw media."
+}

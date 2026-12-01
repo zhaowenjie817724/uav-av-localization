@@ -1,0 +1,25 @@
+{
+  "advanced": false,
+  "clean": [
+    {
+      "condition": "clean",
+      "comparison": "moment_cal_minus_moment_raw",
+      "delta_deg": 0.14240274004085401,
+      "ci_low_deg": 0.0,
+      "ci_high_deg": 0.47467580013618005,
+      "n_rooms": 3,
+      "recordings": 20,
+      "rooms_improved": 0
+    },
+    {
+      "condition": "clean",
+      "comparison": "moment_cal_minus_original_cal",
+      "delta_deg": -0.20312068901141753,
+      "ci_low_deg": -2.8664469374626287,
+      "ci_high_deg": 1.0608169762837558,
+      "n_rooms": 3,
+      "recordings": 20,
+      "rooms_improved": 1
+    }
+  ]
+}

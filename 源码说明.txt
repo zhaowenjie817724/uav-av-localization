@@ -1,0 +1,22 @@
+实验源码及结果复算
+
+代码在 02_实验工程 中。以下日期目录均位于 outputs/experiments 下，保留原目录是因为程序之间有相对路径导入。
+
+数据处理：scripts/dataset.py、features.py、acoustics.py、cache.py。
+圆周滤波与视觉融合：20261125-4090/grid.py、20261126-confirm/methods.py、20261127-optimize/optimization.py。
+基线训练与推理：20261125-avseld/、20261126-confirm/server.py；公开强模型推理：20261127-strong/strong.py。
+旋翼噪声与实飞实验：20261127-local/strong_noise.py、avq_external.py。
+不确定度与联邦校准：20261128-coverage/equal_coverage.py、20261128-fedcrc/fed_crc.py、fed_crc_ablations.py。
+评分与统计：20261126-confirm/score.py、stats.py、20261128-v4/confirm_v4.py、20261128-ops/。
+原有测试：tests/ 和各实验目录下的 test_*.py。
+论文图表代码：03_论文图表/figures/make_figures.py、tables/make_tables.py。
+早期实验、辅助脚本和第三方代码也保留在原目录；299 个源码文件的完整路径见 04_核对记录/source_inventory.csv。
+
+复算主要结果（在本目录打开终端，Python 3.11 或更新版本）：
+
+python -m pip install -r requirements-review.txt
+python -X utf8 tools/check_results.py
+
+程序从已附的官方标注和逐帧预测重算点误差、命中率、6 项配对比较，以及 Fed-CRC 覆盖率和弧宽。无需 GPU。结果写入 04_核对记录，终端显示 passed: true 表示与原结果一致。
+
+本次重算全部一致，原有测试通过 80 项。这里执行的是对已完成实验输出的重新评分，没有重新训练模型。

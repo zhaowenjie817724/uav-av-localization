@@ -1,0 +1,7 @@
+comparison,rooms,point,p,low,high,min_p,boot_low,boot_high,recordings,rooms_negative,rooms_positive,status,confirmed
+"1 strong network + equal candidates vs strong network, rotor noise",7,-4.15493295863314,0.03125,-8.786603983694837,-1.2994896920287056,0.015625,-6.9215677346637285,-1.6806427010263119,73,6,1,confirmatory,True
+2 equal-candidate filter vs audio-only filter,7,-2.978762234700744,0.28125,-12.700216468030042,3.5928274324010356,0.015625,-9.607998933435105,1.8118861171274523,73,6,1,confirmatory,False
+"3 strong network + equal candidates vs strong network, clean",7,-2.0378768035757946,0.03125,-3.957334195876815,-0.24993246953947587,0.015625,-3.4677254705021263,-0.7708332321552724,73,6,1,not_reached_in_fixed_sequence,False
+4 equal-candidate filter vs single-candidate filter,7,-3.2228344871453767,0.078125,-5.3160961987327395,0.20857086452647236,0.015625,-4.834934117234036,-1.2295016557104996,73,6,1,not_reached_in_fixed_sequence,False
+"5 baseline network + equal candidates vs baseline network, clean",7,-2.401955389928227,0.21875,-5.836373852812604,1.5912400754067368,0.015625,-5.030674304895156,0.9716660886662648,73,5,2,not_reached_in_fixed_sequence,False
+soft weighting vs equal candidates (pre-specified check of a negative transfer),7,1.898731760752816,0.15625,-0.9535488610415378,3.9337877710243516,0.015625,0.05262999394253546,3.5127902350738136,73,2,5,outside_the_confirmatory_family,False

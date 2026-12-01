@@ -1,0 +1,28 @@
+{
+  "record_url": "https://zenodo.org/records/23735039",
+  "api_url": "https://zenodo.org/api/records/23735039",
+  "publication_date": "2026-10-28",
+  "version": "1.2.0",
+  "files": {
+    "metadata_eval.zip": {
+      "md5": "a35720627712f45d67cc7f59b3724087",
+      "size": 573735,
+      "url": "https://zenodo.org/api/records/23735039/files/metadata_eval.zip/content"
+    },
+    "metadata_eval_map_to_original_filenames.txt": {
+      "md5": "73f23d23c54aea0ae4b9f3ae959029d7",
+      "size": 3284,
+      "url": "https://zenodo.org/api/records/23735039/files/metadata_eval_map_to_original_filenames.txt/content"
+    },
+    "mic_eval.zip": {
+      "md5": "904dde7a7bff1a2b81527f16e4f26625",
+      "size": 1619951989,
+      "url": "https://zenodo.org/api/records/23735039/files/mic_eval.zip/content"
+    },
+    "video_eval.zip": {
+      "md5": "646f6678af32e4205f45a3d77d4eaa29",
+      "size": 2112074971,
+      "url": "https://zenodo.org/api/records/23735039/files/video_eval.zip/content"
+    }
+  }
+}

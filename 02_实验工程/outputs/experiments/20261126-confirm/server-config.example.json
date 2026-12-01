@@ -1,0 +1,12 @@
+{
+  "archives": "/workspace/starss23-confirm/data/archives",
+  "baseline_checkout": "/workspace/starss23-confirm/outputs/experiments/_upstream/avseld-d712445",
+  "baseline_data": "/workspace/starss23/runs/20261125-avseld/avseld/data_dcase2023_task3",
+  "python_avseld": "/usr/local/miniconda3/envs/avseld/bin/python",
+  "yolox_checkpoint": "/workspace/starss23/runs/20261125-avseld/avseld/mmdetection/yolox_tiny_8x8_300e_coco_20210806_234250-b4047906.pth",
+  "minimum_free_gib": 45,
+  "stage_timeout_seconds": 12600,
+  "job_timeout_seconds": 3600,
+  "training_budget_seconds": 21600,
+  "training_job_timeout_seconds": 7200
+}

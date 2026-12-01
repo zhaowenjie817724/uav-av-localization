@@ -1,0 +1,49 @@
+sequence,design,position,step,confirmed
+v3_frozen,bootstrap,1,soft_filter-equal_filter,0.0
+v3_frozen,bootstrap,2,soft_stack-network,0.0
+v3_frozen,bootstrap,3,soft_stack-equal_stack,0.0
+v3_frozen,bootstrap,4,soft_filter-top1_filter,0.0
+v3_frozen,bootstrap,5,soft_filter-audio_filter,0.0
+v3_frozen,bootstrap,0,"steps confirmed, mean",0.0
+v2_superseded,bootstrap,1,equal_filter-audio_filter,0.9009
+v2_superseded,bootstrap,2,equal_stack-network,0.9009
+v2_superseded,bootstrap,3,equal_filter-network_hit15,0.9009
+v2_superseded,bootstrap,4,equal_filter-top1_filter,0.59075
+v2_superseded,bootstrap,5,equal_filter-network,0.1688
+v2_superseded,bootstrap,0,"steps confirmed, mean",3.46225
+option_equal_stack_first,bootstrap,1,equal_stack-network,1.0
+option_equal_stack_first,bootstrap,2,equal_filter-audio_filter,0.9009
+option_equal_stack_first,bootstrap,3,equal_filter-top1_filter,0.59075
+option_equal_stack_first,bootstrap,4,soft_filter-top1_filter,0.38705
+option_equal_stack_first,bootstrap,5,soft_filter-equal_filter,0.0
+option_equal_stack_first,bootstrap,0,"steps confirmed, mean",2.8787
+option_soft_stack_first,bootstrap,1,soft_stack-network,1.0
+option_soft_stack_first,bootstrap,2,soft_filter-top1_filter,0.4883
+option_soft_stack_first,bootstrap,3,soft_filter-audio_filter,0.0406
+option_soft_stack_first,bootstrap,4,soft_stack-equal_stack,0.0067
+option_soft_stack_first,bootstrap,5,soft_filter-equal_filter,0.0
+option_soft_stack_first,bootstrap,0,"steps confirmed, mean",1.5356
+v3_frozen,normal,1,soft_filter-equal_filter,0.0002
+v3_frozen,normal,2,soft_stack-network,0.00015
+v3_frozen,normal,3,soft_stack-equal_stack,5e-05
+v3_frozen,normal,4,soft_filter-top1_filter,0.0
+v3_frozen,normal,5,soft_filter-audio_filter,0.0
+v3_frozen,normal,0,"steps confirmed, mean",0.0004
+v2_superseded,normal,1,equal_filter-audio_filter,0.5231
+v2_superseded,normal,2,equal_stack-network,0.5016
+v2_superseded,normal,3,equal_filter-network_hit15,0.4517
+v2_superseded,normal,4,equal_filter-top1_filter,0.20745
+v2_superseded,normal,5,equal_filter-network,0.08995
+v2_superseded,normal,0,"steps confirmed, mean",1.7738
+option_equal_stack_first,normal,1,equal_stack-network,0.8487
+option_equal_stack_first,normal,2,equal_filter-audio_filter,0.5016
+option_equal_stack_first,normal,3,equal_filter-top1_filter,0.2253
+option_equal_stack_first,normal,4,soft_filter-top1_filter,0.0933
+option_equal_stack_first,normal,5,soft_filter-equal_filter,0.0
+option_equal_stack_first,normal,0,"steps confirmed, mean",1.6689
+option_soft_stack_first,normal,1,soft_stack-network,0.86435
+option_soft_stack_first,normal,2,soft_filter-top1_filter,0.3051
+option_soft_stack_first,normal,3,soft_filter-audio_filter,0.04425
+option_soft_stack_first,normal,4,soft_stack-equal_stack,0.003
+option_soft_stack_first,normal,5,soft_filter-equal_filter,0.0
+option_soft_stack_first,normal,0,"steps confirmed, mean",1.2167

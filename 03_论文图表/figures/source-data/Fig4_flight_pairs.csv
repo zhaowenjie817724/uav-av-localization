@@ -1,0 +1,8 @@
+sequence,condition,grid_audio,grid_multi
+S1/seq4,"muted, 2 talkers at 9 locations",43.88353622014176,21.70171357568329
+S2/seq3,"muted, constrained",23.21405890944567,12.700630128439514
+S2/seq4,"muted, unconstrained",27.470415540155734,16.29216293610057
+S2/seq5,"rotors constant 100%, constrained",106.46273738318447,96.98362098998555
+S2/seq6,"rotors constant 100%, unconstrained",106.6566279781302,94.27791534268655
+S2/seq7,"rotors dynamic, constrained",97.13414255983186,82.41736680187068
+S2/seq8,"rotors dynamic, unconstrained",104.96173347300932,89.25136026187819

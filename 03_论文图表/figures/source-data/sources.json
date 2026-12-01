@@ -1,0 +1,38 @@
+{
+  "effects.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-v4\\eval\\effects.csv",
+    "sha256": "76bc5800263d19b1385ec1b9c72b688a32242d950885d330248721e47ac161c5"
+  },
+  "contrasts.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-v4\\eval\\contrasts-recordings.csv",
+    "sha256": "bf6840ec8a74a2c482d50e838f6b351d9566f7164b4c2c0bcdbe27c387992433"
+  },
+  "strong-recordings.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261127-strong\\eval\\recordings.csv",
+    "sha256": "759b33b3bafa5fa12f4627582f8f2cd50b6da51a51b8b5a72f159433daed9f7e"
+  },
+  "noise-recordings.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261127-local\\strong-noise\\eval\\recordings.csv",
+    "sha256": "b2ffc57c29e7868459bea1fb2d32004ac2ac27cd95c03523ad93e0c6811bb728"
+  },
+  "detector.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-ops\\eval-diagnostics\\detector_agnostic_eval.csv",
+    "sha256": "77f2c40065e5aa8e96a929428ae7da3d9c42aaa1abe2203df9bf26c89feb2880"
+  },
+  "calibration.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-ops\\eval-diagnostics\\fedcrc_frame_vs_room.csv",
+    "sha256": "0001a5865d365f1dfa9492ef3f422901f00019a384fc589d7b0eeca9ead0f976"
+  },
+  "scaling.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-fedcrc\\ablations\\client_scaling.csv",
+    "sha256": "e1c6f3c45bd4d701a04f5ea5c22a5ac0adf91b906cc9be9718dcbe85c8857c4a"
+  },
+  "uncertainty.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261128-fedcrc\\eval\\uncertainty-recordings.csv",
+    "sha256": "93ff1baff219c8977a21ec58d7a9f996334f8562230efd819a1bf76786bd7a68"
+  },
+  "flight.csv": {
+    "source": "E:\\论文（专利转）\\论文工作区\\outputs\\experiments\\20261127-local\\avq-external\\scores.csv",
+    "sha256": "df9348056ed48af0536490385187f94dec3ebf0786c365586314c718cf4f8678"
+  }
+}

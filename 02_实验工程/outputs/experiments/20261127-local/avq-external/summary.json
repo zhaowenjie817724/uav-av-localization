@@ -1,0 +1,7 @@
+{
+  "status": "exploratory external check; no confirmatory claim; no parameter tuned on AVQ",
+  "sequences": 7,
+  "multi_better_than_audio": 7,
+  "mean_multi_minus_audio_deg": -13.73692600389352,
+  "mean_multi_minus_top1_deg": -0.28498764372214247
+}

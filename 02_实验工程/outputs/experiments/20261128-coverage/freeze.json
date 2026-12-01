@@ -1,0 +1,13 @@
+{
+  "frozen_at_utc": "2026-11-28T04:03:24.880403+00:00",
+  "registration": "local hash record; supplementary and descriptive, not part of the confirmatory family",
+  "evaluation_labels_present": false,
+  "v3_freeze_sha256": "10973d9341e9c0ae9eade37d9456f0aec79fdbba301808d46828faf76ac27ba4",
+  "v4_freeze_sha256": "d75c77f771ebf00e55fb32b5a2ea19266bb19fc61ea9f622e33078c72e79048b",
+  "files": {
+    "equal_coverage.py": "3d9277816c10d03157865e254308296e3001026c198c9a71268997bc099a58b4",
+    "test_equal_coverage.py": "ad81256b60e2a14c18afcdf70f99264ef310f62b3f49714e08944f3272cad960",
+    "dev/calibration.json": "c81f791f4d0b260b328752abf3db74235dae9cf82198c083b06aaba280a60a6f",
+    "dev/uncertainty-recordings.csv": "def68e75e36f4608e5dbaab7475476b35681abbf2f2a5c5e05c460c0f31f80c4"
+  }
+}

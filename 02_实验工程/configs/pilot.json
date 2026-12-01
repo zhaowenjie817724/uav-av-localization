@@ -1,0 +1,26 @@
+{
+  "stage": "pilot",
+  "seeds": [11],
+  "step_frames": 5,
+  "max_seconds": 30,
+  "noise_ids": ["n120"],
+  "features": {"detector": "torchvision", "detector_device": "cpu", "mix_to_noise_db": 15.0},
+  "conditions": ["clean", "noise", "occlusion", "both"],
+  "models": [
+    {"method": "fedavg", "head": "nig"},
+    {"method": "fedavg", "head": "gaussian"},
+    {"method": "fedprox", "head": "nig"},
+    {"method": "centralized", "head": "nig"},
+    {"method": "local", "head": "nig"}
+  ],
+  "training": {"rounds": 2, "local_epochs": 1, "batch_size": 32, "hidden": 32, "lr": 0.001, "prox_mu": 0.01, "evidence_reg": 0.01},
+  "tracking": {"nis_threshold": null},
+  "scales": [0.0625, 0.09, 0.125, 0.18, 0.25, 0.35, 0.5, 0.7, 1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16],
+  "pilot_room": "room15",
+  "pilot_split": {
+    "train": ["fold4_room2_mix002", "fold4_room8_mix005"],
+    "val": ["fold4_room2_mix004", "fold4_room8_mix003"],
+    "cal": ["fold4_room2_mix006", "fold4_room8_mix006"],
+    "test": ["fold4_room15_mix008"]
+  }
+}

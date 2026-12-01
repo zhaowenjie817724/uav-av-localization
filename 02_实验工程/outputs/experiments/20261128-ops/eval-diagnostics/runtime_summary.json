@@ -1,0 +1,9 @@
+{
+  "filter_cpu_ms_per_frame": 0.0522,
+  "filter_cpu_realtime_factor": 0.000261,
+  "filter_speedup_over_realtime": 3825.6,
+  "fedcrc_client_ms_per_room": 58.64,
+  "fedcrc_server_ms_16_rooms": 0.0059,
+  "fedcrc_payload_bytes_exact_f32": 1524,
+  "fedcrc_payload_bytes_secagg_u8_191": 191
+}

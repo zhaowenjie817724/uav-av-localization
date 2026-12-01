@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "tables_regenerated": 6,
+  "figures_regenerated": 4,
+  "comparisons": [
+    {
+      "file": "03_论文图表/tables/ablation.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/tables/calibration.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/tables/communication.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/tables/comparisons.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/tables/performance.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/tables/width.tex",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/figures/Fig1_method.png",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/figures/Fig2_correction.png",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/figures/Fig3_calibration.png",
+      "matches_original": true
+    },
+    {
+      "file": "03_论文图表/figures/Fig4_boundaries.png",
+      "matches_original": true
+    }
+  ],
+  "note": "PNG and table outputs compared byte for byte; PDF/SVG rendering also completed."
+}

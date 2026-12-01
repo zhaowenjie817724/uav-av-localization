@@ -1,0 +1,14 @@
+{
+  "frozen_at_utc": "2026-11-28T11:09:39.239695+00:00",
+  "registration": "local hash record; supplementary federated room-level conformal calibration, outside the v4 confirmatory family",
+  "evaluation_labels_present": false,
+  "v3_freeze_sha256": "10973d9341e9c0ae9eade37d9456f0aec79fdbba301808d46828faf76ac27ba4",
+  "v4_freeze_sha256": "d75c77f771ebf00e55fb32b5a2ea19266bb19fc61ea9f622e33078c72e79048b",
+  "files": {
+    "fed_crc.py": "bfc802f0da68f3df4df81b81020d94556d6381d080b13c6a4b742d3a9c67ef8e",
+    "test_fed_crc.py": "52cf3b8b923d7677d41b18958c94142034f32ec84b0cd28be60e9d837263a8cb",
+    "dev/calibration.json": "6a791bc91e554f2824e8bf20cc6c4512be8ca187c74deafa9d333fa038486efd",
+    "dev/loro-rooms.csv": "ca515596e28c251d1b9bd35b94b638e23437d17cfa1935668a8cd0abdc325296",
+    "dev/cross-site.csv": "b39eeeee9dfe7f70a11e94cbeb7f5e7018d1eb2b02c86e72b10008440d8173d2"
+  }
+}

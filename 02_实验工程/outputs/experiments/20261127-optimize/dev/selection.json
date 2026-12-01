@@ -1,0 +1,27 @@
+{
+  "temperature": 0.02,
+  "temperatures": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "objective": "equal recording within room; equal room and setting; 10 unique settings (snr+15 duplicates noise)",
+  "objective_mae_deg": {
+    "0.005": 29.721198457886885,
+    "0.01": 29.392936646043754,
+    "0.02": 29.268669362829314,
+    "0.05": 29.309432878036617
+  },
+  "leave_room_out_temperatures": {
+    "room15": 0.01,
+    "room2": 0.05,
+    "room8": 0.01
+  },
+  "input_sha256": "b4bcbf78d071fc2c8cc566835c2b7378fa0547536eb33b3de3e4c91f7ae1a9ce",
+  "development_rooms": [
+    "room15",
+    "room2",
+    "room8"
+  ]
+}

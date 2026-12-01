@@ -1,0 +1,12 @@
+{
+  "scales": {
+    "0.5": 1.0,
+    "0.8": 1.2183908045977012,
+    "0.9": 2.4444444444444446,
+    "0.95": 2.9777777777777805
+  },
+  "estimator": "grid_multi (equal weights)",
+  "guarantee": false,
+  "fitted_on": "three development rooms; all four conditions, balanced",
+  "reason": "Empirical multipliers from three previously inspected rooms; frames are dependent."
+}

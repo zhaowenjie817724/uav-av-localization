@@ -1,0 +1,9 @@
+{
+  "fed_crc_verified": true,
+  "files_written": [
+    "client_scaling.csv",
+    "paired_width_eval.csv",
+    "quantization_comm.csv",
+    "site_eval.csv"
+  ]
+}

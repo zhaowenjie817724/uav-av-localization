@@ -1,0 +1,12 @@
+{
+  "frozen_at_utc": "2026-11-27T14:04:55.420289+00:00",
+  "registration": "local hash record; supplementary noise layer of the strong-model supplement, not confirmatory",
+  "evaluation_labels_present": false,
+  "v3_freeze_sha256": "10973d9341e9c0ae9eade37d9456f0aec79fdbba301808d46828faf76ac27ba4",
+  "strong_freeze_sha256": "857c4d4b68cb88fb28a18d1e07d692d0697473cac62d1876d4f954072eb9ab6f",
+  "files": {
+    "../strong_noise.py": "5f8733836f1ef893c396dec1f2221d71c96a1acd3bf9a224e478a69716e10e2a",
+    "raw-manifest.json": "09ea7299b5a023b7b4d0d2420e62ca5e0a887e7fd20f89ffb9ff8239f651dc74",
+    "check.json": "3e05e85a09a6cea16eeef17a1c6d4656aaa47b1021ae829519b76fd8ac897fd2"
+  }
+}

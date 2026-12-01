@@ -1,0 +1,26 @@
+{
+  "adopted": false,
+  "shrinkage": 0.1,
+  "objective_mae_deg": {
+    "spectral_plain": 35.09298434182575,
+    "srp": 37.948602500567326,
+    "whitened_0.1": 40.625279927286236,
+    "whitened_0.3": 40.823808046422386
+  },
+  "paired_delta_deg": {
+    "spectral_plain": -2.894338674735683,
+    "srp": 0.0,
+    "whitened_0.1": 2.6860419697595863,
+    "whitened_0.3": 2.8760012628884706
+  },
+  "room_delta_deg": {
+    "room15": 1.6500286532202408,
+    "room2": 8.439811223152937,
+    "room8": -2.0317139670944186
+  },
+  "gate": "equal rooms and power ratios; >=2 improving rooms; output coverage loss <=0.1 percentage points",
+  "noise_reference": "matched isolated noise first 2 s; all estimators start at 2.2 s",
+  "deployment_status": "controlled simulation diagnostic; no blind real-flight claim",
+  "decision": "retain as supplementary noise-calibration experiment; main cached-audio method unchanged",
+  "diagnostic_temperature": 0.05
+}

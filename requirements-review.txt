@@ -1,0 +1,3 @@
+# Recompute metrics from the included official labels and saved predictions.
+numpy>=1.26,<3
+pandas>=2.2,<3

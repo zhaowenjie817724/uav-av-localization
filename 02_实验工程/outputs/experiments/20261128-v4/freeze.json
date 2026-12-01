@@ -1,0 +1,32 @@
+{
+  "version": 4,
+  "frozen_at_utc": "2026-11-27T19:26:35.352417+00:00",
+  "registration": "local immutable hash record; not a public preregistration",
+  "supersedes": "order of protocol-v3.md; second and last change of the confirmatory order",
+  "evaluation_labels_present": false,
+  "cn_tracks_sealed": false,
+  "sequence": [
+    "1 strong network + equal candidates vs strong network, rotor noise",
+    "2 equal-candidate filter vs audio-only filter",
+    "3 strong network + equal candidates vs strong network, clean",
+    "4 equal-candidate filter vs single-candidate filter",
+    "5 baseline network + equal candidates vs baseline network, clean"
+  ],
+  "negative_check": "soft weighting vs equal candidates (pre-specified check of a negative transfer)",
+  "files": {
+    "confirm_v4.py": "9b8944f5514317904df34ff61d079fe3d3f86f6134f0b5e4350c24ce03a62e90",
+    "test_confirm_v4.py": "28d9ec947e027a64345ca52772c5007cde685dd1408acf5bc13c6f314112deef",
+    "protocol-v4.md": "146898ec3f362bdb973913573b9541ea52bcc6a047fbd7e54cbe7522b3b2d331",
+    "../20261127-optimize/freeze.json": "10973d9341e9c0ae9eade37d9456f0aec79fdbba301808d46828faf76ac27ba4",
+    "../20261127-optimize/eval/tracks.json": "7a785eea1c70fe75ff6bee425f3dc206ed05a05dfdbef709e8534306fc3f343b",
+    "../20261127-optimize/eval/strong-model-status.json": "953dd88b8e7a0db0c69a42b794c3d5d28c3c7fa95abda1f7cb63286668de7da4",
+    "../20261127-strong/freeze.json": "857c4d4b68cb88fb28a18d1e07d692d0697473cac62d1876d4f954072eb9ab6f",
+    "../20261127-strong/eval/tracks.json": "ec5898ec9cff64122dbc492ce7013d5a930687828c4cec92c3bd7c410ad7e6ba",
+    "../20261127-local/strong-noise/freeze.json": "67ec2a55f85e504e0e0c8d70a9b2bdf52bd10c032f0a119215aa7b2293eb3684",
+    "../20261127-local/strong-noise/eval/tracks.json": "ec44bd409ad42d2fb2a86bd20f5debed950ea33997e30b2caa72484c6a8837e8",
+    "../20261127-local/strong_noise.py": "5f8733836f1ef893c396dec1f2221d71c96a1acd3bf9a224e478a69716e10e2a",
+    "../20261127-local/safe_queue.py": "ee5ee5f643e921c7a5e4f5d613098983d1f18c6b8cb61c019bd3be5183134e0b",
+    "../20261127-local/test_safe_queue.py": "d36cb5291d09e02816cf3911594815952adfb21829d85840696bfd77832de719",
+    "../20261127-local/power/comparisons.csv": "450b80b4239a86f1c0f1b7d1b4a48eb6ba9d600e05f72d0ab063dd9c6ea52e94"
+  }
+}

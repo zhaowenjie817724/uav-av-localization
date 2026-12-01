@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.data-downloads/
+*.download
+*.assembling
+.env
+.env.*
+*.pem
+*.key
+
+# Large raw media are distributed as Release assets. Keep small label archives.
+02_实验工程/data/archives/STARSS23/foa_dev.zip
+02_实验工程/data/archives/STARSS23/foa_eval.zip
+02_实验工程/data/archives/STARSS23/mic_dev.zip
+02_实验工程/data/archives/STARSS23/video_dev.zip
+02_实验工程/data/archives/AVQ/all_drone_noises.zip
+02_实验工程/data/archives/AVQ-flight/avq.zip
+02_实验工程/data/processed/features/
+02_实验工程/data/weights/

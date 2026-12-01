@@ -1,0 +1,20 @@
+{
+  "frozen_at_utc": "2026-11-27T06:18:51.370318+00:00",
+  "registration": "local hash record; supplementary experiment, not part of the confirmatory sequence",
+  "evaluation_labels_present": false,
+  "v3_freeze_sha256": "10973d9341e9c0ae9eade37d9456f0aec79fdbba301808d46828faf76ac27ba4",
+  "upstream_tarball_sha256": "2c8ca8e93dec0ba2a91ffc3ff8f3882bfb9ffd27a53d2f319bf0c71fc44794e0",
+  "published_md5": {
+    "foa_dev.zip": "316b834ee6393c22862c314cc3c7ebb0",
+    "foa_eval.zip": "7caa61bb6ea997f5bfac5b20177f505a",
+    "params_swa_20251029062140_154940_0040000.pth": "c5d192d610671a38e19e2fa7c721e434"
+  },
+  "files": {
+    "strong.py": "9ea78bc8fb69c02c9eb89867aec620f24c5203157b0d3586200d7d415b13d31d",
+    "test_strong.py": "3e70f752ac2a6ea0b86cbdebedbb69592e9cee6c6c7f4ee64f9d19ac66af8d26",
+    "selection.json": "bfe2b4bac726e60adc5260bd6a1889085d9c8d5105eb2cd8e6dff9bc907bfa85",
+    "selection-recordings.csv": "1e267a3fab70810c8ba26304d14182c16582efcb2e18e885c547589b0a214b84",
+    "raw-manifest.json": "7c811ebbafb88c885e65b97730902b2703e44d383ed27d4a2141bb2903c9b2c1",
+    "upstream-check/comparison.json": "06cf99ae5dd6b97e28f5b77a177b916f2b2ced571aa94bc46cc2cae1281ac439"
+  }
+}

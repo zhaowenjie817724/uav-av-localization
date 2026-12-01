@@ -1,0 +1,31 @@
+{
+  "readout": "speech_similarity",
+  "candidates": [
+    "speech_active",
+    "max_activity",
+    "speech_similarity"
+  ],
+  "objective": "clean recordings of rooms 2, 8, 15; equal recordings within room, equal rooms; network output alone",
+  "objective_mae_deg": {
+    "speech_active": 24.246167791440723,
+    "max_activity": 27.606158773642715,
+    "speech_similarity": 23.857354131753322
+  },
+  "by_room": {
+    "speech_active": {
+      "room15": 9.824725518393794,
+      "room2": 49.341746756694135,
+      "room8": 13.572031099234238
+    },
+    "max_activity": {
+      "room15": 11.97525941181511,
+      "room2": 49.84821787082461,
+      "room8": 20.99499903828842
+    },
+    "speech_similarity": {
+      "room15": 9.873954426864554,
+      "room2": 48.70217917403432,
+      "room8": 12.995928794361081
+    }
+  }
+}

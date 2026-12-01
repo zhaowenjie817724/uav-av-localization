@@ -1,0 +1,42 @@
+{
+  "Fig1_method": {
+    "width_mm": 126,
+    "height_mm": 130.81,
+    "minimum_font_pt": 7,
+    "vector_formats": [
+      "pdf",
+      "svg"
+    ],
+    "raster_dpi": 400
+  },
+  "Fig2_correction": {
+    "width_mm": 126,
+    "height_mm": 130.81,
+    "minimum_font_pt": 7,
+    "vector_formats": [
+      "pdf",
+      "svg"
+    ],
+    "raster_dpi": 400
+  },
+  "Fig3_calibration": {
+    "width_mm": 126,
+    "height_mm": 129.54,
+    "minimum_font_pt": 7,
+    "vector_formats": [
+      "pdf",
+      "svg"
+    ],
+    "raster_dpi": 400
+  },
+  "Fig4_boundaries": {
+    "width_mm": 126,
+    "height_mm": 120.65,
+    "minimum_font_pt": 7,
+    "vector_formats": [
+      "pdf",
+      "svg"
+    ],
+    "raster_dpi": 400
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "dev",
+  "split_seed": 20261122,
+  "seeds": [11],
+  "step_frames": 2,
+  "max_seconds": null,
+  "noise_ids": ["n116", "n117", "n118", "n119", "n120"],
+  "features": {"detector": "torchvision", "detector_device": "cuda:0", "mix_to_noise_db": 15.0},
+  "conditions": ["clean", "noise", "occlusion", "both"],
+  "models": [
+    {"method": "fedavg", "head": "nig"},
+    {"method": "fedavg", "head": "gaussian"},
+    {"method": "fedprox", "head": "nig"},
+    {"method": "centralized", "head": "nig"},
+    {"method": "local", "head": "nig"}
+  ],
+  "training": {"rounds": 30, "local_epochs": 1, "batch_size": 128, "hidden": 32, "lr": 0.001, "prox_mu": 0.01, "evidence_reg": 0.01},
+  "tracking": {"nis_threshold": null},
+  "scales": [0.0625, 0.09, 0.125, 0.18, 0.25, 0.35, 0.5, 0.7, 1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16]
+}

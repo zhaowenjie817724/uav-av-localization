@@ -1,0 +1,2 @@
+# Add to the frozen feature-extraction environment; keep the AV-SELD environment separate.
+pandas>=2.2,<3

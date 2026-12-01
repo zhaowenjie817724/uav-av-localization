@@ -1,0 +1,91 @@
+{
+  "release_doi": "10.5281/zenodo.7880637",
+  "avq_doi": "10.5281/zenodo.4553667",
+  "stats": {
+    "STARSS23/metadata_dev.zip": [
+      1165845,
+      1795277916000000000
+    ],
+    "STARSS23/mic_dev.zip": [
+      3370049004,
+      1795577013210840414
+    ],
+    "STARSS23/video_dev.zip": [
+      4102871214,
+      1795577335002535796
+    ],
+    "STARSS23/README.md": [
+      28707,
+      1795277916000000000
+    ],
+    "STARSS23/LICENSE": [
+      1194,
+      1795277916000000000
+    ],
+    "AVQ/all_drone_noises.zip": [
+      60045688,
+      1795277970000000000
+    ]
+  },
+  "md5": {
+    "STARSS23/metadata_dev.zip": "e73af95a6d5f3f7e009ac6a70804f44a",
+    "STARSS23/mic_dev.zip": "06967bcc8def1580c2425fabc311dbd2",
+    "STARSS23/video_dev.zip": "b92295e162600adb545ed99bdc0a9c76",
+    "STARSS23/README.md": "bbfde2b9d0e47c7dafd3cbc92107c920",
+    "STARSS23/LICENSE": "1c11108eda7c915172b10c48276cc189",
+    "AVQ/all_drone_noises.zip": "d92ba84946d91e81422ff29ab49fe4ac"
+  },
+  "media_counts": {
+    "audio": 168,
+    "video": 156,
+    "label": 168
+  },
+  "paired": 156,
+  "rooms": 16,
+  "eligible": 147,
+  "avq": {
+    "n121": {
+      "member": "noises-test-drones/n121.wav",
+      "channels": 1,
+      "rate": 8000,
+      "frames": 1040000
+    },
+    "n122": {
+      "member": "noises-test-drones/n122.wav",
+      "channels": 1,
+      "rate": 8000,
+      "frames": 1120000
+    },
+    "n116": {
+      "member": "noises-train-drones/n116.wav",
+      "channels": 1,
+      "rate": 44100,
+      "frames": 5292000
+    },
+    "n117": {
+      "member": "noises-train-drones/n117.wav",
+      "channels": 1,
+      "rate": 44100,
+      "frames": 5292000
+    },
+    "n118": {
+      "member": "noises-train-drones/n118.wav",
+      "channels": 1,
+      "rate": 44100,
+      "frames": 1764000
+    },
+    "n119": {
+      "member": "noises-train-drones/n119.wav",
+      "channels": 1,
+      "rate": 44100,
+      "frames": 9293288
+    },
+    "n120": {
+      "member": "noises-train-drones/n120.wav",
+      "channels": 1,
+      "rate": 44100,
+      "frames": 9447216
+    }
+  },
+  "index_sha256": "1bf1fb410321ffb81c40199f1b5ef58875127516340cb643819a1c2f6d9fc588"
+}

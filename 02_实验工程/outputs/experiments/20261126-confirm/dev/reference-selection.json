@@ -1,0 +1,18 @@
+{
+  "nn": {
+    "visual_sd": 32
+  },
+  "pda": {
+    "visual_sd": 16,
+    "clutter": 1.0
+  },
+  "pf": {
+    "walk_deg": 60,
+    "nearest": true
+  },
+  "dev_clean_mae_deg": {
+    "nn": 20.57169800330345,
+    "pda": 20.46762342980006,
+    "pf": 19.745634246954886
+  }
+}

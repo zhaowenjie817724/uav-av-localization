@@ -1,0 +1,37 @@
+{
+  "scales": {
+    "0.5": 1.0,
+    "0.8": 1.1999999999999944,
+    "0.9": 2.6666666666666634,
+    "0.95": 3.407407407407402
+  },
+  "fitted_on": "three development rooms; all four conditions, balanced",
+  "guarantee": false,
+  "reason": "Temperature selection and calibration use the same previously inspected rooms; frames are dependent.",
+  "room_rank_limit": {
+    "0.5": {
+      "calibration_rooms": 3,
+      "rank": 2,
+      "finite_quantile_possible": true,
+      "minimum_independent_rooms_for_finite_quantile": 1
+    },
+    "0.8": {
+      "calibration_rooms": 3,
+      "rank": 4,
+      "finite_quantile_possible": false,
+      "minimum_independent_rooms_for_finite_quantile": 4
+    },
+    "0.9": {
+      "calibration_rooms": 3,
+      "rank": 4,
+      "finite_quantile_possible": false,
+      "minimum_independent_rooms_for_finite_quantile": 9
+    },
+    "0.95": {
+      "calibration_rooms": 3,
+      "rank": 4,
+      "finite_quantile_possible": false,
+      "minimum_independent_rooms_for_finite_quantile": 19
+    }
+  }
+}

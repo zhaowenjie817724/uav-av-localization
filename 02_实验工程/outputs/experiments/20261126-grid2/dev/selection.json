@@ -1,0 +1,12 @@
+{
+  "gamma": 2,
+  "best_by_mean": 2,
+  "rooms_improved": 2,
+  "causal_mae_by_gamma": {
+    "0": 17.523166856419415,
+    "1": 16.20092013469135,
+    "2": 15.815896003089387
+  },
+  "audio_sd_deg": 12,
+  "reset_rate_per_s": 0.2
+}

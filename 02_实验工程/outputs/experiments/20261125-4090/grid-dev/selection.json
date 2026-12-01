@@ -1,0 +1,33 @@
+{
+  "advanced": true,
+  "audio_sd_deg": 12,
+  "reset_rate_per_s": 0.2,
+  "gate_clean": [
+    {
+      "condition": "clean",
+      "comparison": "multi_minus_gated_audio",
+      "rooms": 3,
+      "recordings": 20,
+      "paired": 13272,
+      "rooms_improved": 3,
+      "reference_mae_deg": 21.7874813110309,
+      "method_mae_deg": 17.523166856419415,
+      "delta_deg": -4.26431445461148,
+      "ci_low_deg": -6.2452195810538615,
+      "ci_high_deg": -3.2651566374453904
+    },
+    {
+      "condition": "clean",
+      "comparison": "multi_minus_grid_audio",
+      "rooms": 3,
+      "recordings": 20,
+      "paired": 13272,
+      "rooms_improved": 3,
+      "reference_mae_deg": 20.364961191680273,
+      "method_mae_deg": 17.523166856419415,
+      "delta_deg": -2.841794335260855,
+      "ci_low_deg": -3.938992555190315,
+      "ci_high_deg": -2.246497730892076
+    }
+  ]
+}

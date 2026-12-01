@@ -1,0 +1,12 @@
+# Python 3.11 or 3.12. Install the CPU/CUDA PyTorch build for your device
+# from https://pytorch.org/get-started/locally/ before installing this file.
+# torch and torchvision must come from the same index: a +cpu torchvision beside a
+# CUDA torch cannot run the detector on the GPU (preflight reports it).
+# Optional self-check on a new machine: python -m pip install pytest && python -m pytest -q
+torch>=2.5,<3
+torchvision>=0.20,<1
+numpy>=1.26,<3
+scipy>=1.13,<2
+opencv-python-headless>=4.10,<5
+soundfile>=0.12,<1
+matplotlib>=3.8,<4

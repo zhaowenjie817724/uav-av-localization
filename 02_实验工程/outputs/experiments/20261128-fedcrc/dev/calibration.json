@@ -1,0 +1,387 @@
+{
+  "levels": [
+    0.5,
+    0.8,
+    0.9
+  ],
+  "grid": {
+    "min": 1.0,
+    "max": 20.0,
+    "step": 0.050000000000000044,
+    "size": 381
+  },
+  "communication_bytes_per_room_per_level": 1524,
+  "calibration_rooms": [
+    "room10",
+    "room12",
+    "room13",
+    "room14",
+    "room15",
+    "room16",
+    "room2",
+    "room21",
+    "room22",
+    "room23",
+    "room24",
+    "room4",
+    "room6",
+    "room7",
+    "room8",
+    "room9"
+  ],
+  "calibration_room_count": 16,
+  "guarantee": "E[L_{K+1}(lambda_hat)] <= alpha for an exchangeable unseen room (K=16); 13 formal rooms were inspected during v4 development, so eval (7 new rooms) is the unseen test.",
+  "multipliers": {
+    "S/stack_multi": {
+      "pooled": {
+        "0.5": {
+          "fed_crc": 1.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.1,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.15
+        },
+        "0.8": {
+          "fed_crc": 2.3,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.5,
+          "fed_emp_saturated": false,
+          "dev3_emp": 4.0
+        },
+        "0.9": {
+          "fed_crc": 6.9,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.75,
+          "fed_emp_saturated": false,
+          "dev3_emp": 6.7
+        }
+      },
+      "clean": {
+        "0.5": {
+          "fed_crc": 1.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 1.75,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.2,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.8
+        },
+        "0.9": {
+          "fed_crc": 4.6,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 4.5
+        }
+      },
+      "noise": {
+        "0.5": {
+          "fed_crc": 1.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.15,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.15
+        },
+        "0.8": {
+          "fed_crc": 2.7,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.7,
+          "fed_emp_saturated": false,
+          "dev3_emp": 5.0
+        },
+        "0.9": {
+          "fed_crc": 7.9,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.35,
+          "fed_emp_saturated": false,
+          "dev3_emp": 7.75
+        }
+      },
+      "occlusion": {
+        "0.5": {
+          "fed_crc": 1.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 1.9,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.35,
+          "fed_emp_saturated": false,
+          "dev3_emp": 3.15
+        },
+        "0.9": {
+          "fed_crc": 5.45,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.2,
+          "fed_emp_saturated": false,
+          "dev3_emp": 4.7
+        }
+      },
+      "both": {
+        "0.5": {
+          "fed_crc": 1.2,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.15,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.15
+        },
+        "0.8": {
+          "fed_crc": 3.0,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.95,
+          "fed_emp_saturated": false,
+          "dev3_emp": 5.0
+        },
+        "0.9": {
+          "fed_crc": 8.2,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.65,
+          "fed_emp_saturated": false,
+          "dev3_emp": 7.6
+        }
+      }
+    },
+    "S/stack_audio": {
+      "pooled": {
+        "0.5": {
+          "fed_crc": 1.2,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.1,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 2.55,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.95,
+          "fed_emp_saturated": false,
+          "dev3_emp": 3.75
+        },
+        "0.9": {
+          "fed_crc": 6.45,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.5,
+          "fed_emp_saturated": false,
+          "dev3_emp": 6.95
+        }
+      },
+      "clean": {
+        "0.5": {
+          "fed_crc": 1.1,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 2.0,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.6,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.7
+        },
+        "0.9": {
+          "fed_crc": 4.1,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.95,
+          "fed_emp_saturated": false,
+          "dev3_emp": 4.6
+        }
+      },
+      "noise": {
+        "0.5": {
+          "fed_crc": 1.35,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.2,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.2
+        },
+        "0.8": {
+          "fed_crc": 3.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.3,
+          "fed_emp_saturated": false,
+          "dev3_emp": 5.35
+        },
+        "0.9": {
+          "fed_crc": 7.7,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.45,
+          "fed_emp_saturated": false,
+          "dev3_emp": 7.8
+        }
+      },
+      "occlusion": {
+        "0.5": {
+          "fed_crc": 1.1,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 2.0,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.6,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.7
+        },
+        "0.9": {
+          "fed_crc": 4.1,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.95,
+          "fed_emp_saturated": false,
+          "dev3_emp": 4.6
+        }
+      },
+      "both": {
+        "0.5": {
+          "fed_crc": 1.35,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.2,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.2
+        },
+        "0.8": {
+          "fed_crc": 3.15,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.3,
+          "fed_emp_saturated": false,
+          "dev3_emp": 5.35
+        },
+        "0.9": {
+          "fed_crc": 7.7,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.45,
+          "fed_emp_saturated": false,
+          "dev3_emp": 7.8
+        }
+      }
+    },
+    "grid_multi": {
+      "pooled": {
+        "0.5": {
+          "fed_crc": 1.35,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.35,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 5.35,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.45,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.25
+        },
+        "0.9": {
+          "fed_crc": 10.1,
+          "fed_crc_saturated": false,
+          "fed_emp": 5.8,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.45
+        }
+      },
+      "clean": {
+        "0.5": {
+          "fed_crc": 1.2,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.15,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 4.0,
+          "fed_crc_saturated": false,
+          "fed_emp": 2.5,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.1
+        },
+        "0.9": {
+          "fed_crc": 8.45,
+          "fed_crc_saturated": false,
+          "fed_emp": 4.45,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.55
+        }
+      },
+      "noise": {
+        "0.5": {
+          "fed_crc": 1.4,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.35,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 5.8,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.75,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.15
+        },
+        "0.9": {
+          "fed_crc": 10.25,
+          "fed_crc_saturated": false,
+          "fed_emp": 6.15,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.2
+        }
+      },
+      "occlusion": {
+        "0.5": {
+          "fed_crc": 1.35,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.2,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.0
+        },
+        "0.8": {
+          "fed_crc": 4.7,
+          "fed_crc_saturated": false,
+          "fed_emp": 3.0,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.2
+        },
+        "0.9": {
+          "fed_crc": 9.65,
+          "fed_crc_saturated": false,
+          "fed_emp": 5.15,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.45
+        }
+      },
+      "both": {
+        "0.5": {
+          "fed_crc": 1.6,
+          "fed_crc_saturated": false,
+          "fed_emp": 1.5,
+          "fed_emp_saturated": false,
+          "dev3_emp": 1.1
+        },
+        "0.8": {
+          "fed_crc": 7.0,
+          "fed_crc_saturated": false,
+          "fed_emp": 4.6,
+          "fed_emp_saturated": false,
+          "dev3_emp": 2.15
+        },
+        "0.9": {
+          "fed_crc": 11.2,
+          "fed_crc_saturated": false,
+          "fed_emp": 7.3,
+          "fed_emp_saturated": false,
+          "dev3_emp": 3.35
+        }
+      }
+    }
+  }
+}

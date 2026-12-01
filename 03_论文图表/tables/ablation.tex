@@ -1,0 +1,27 @@
+% Unperturbed condition; delta is G+V minus comparator. Negative delta favours G+V. Hit threshold is 15 degrees.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparator $m$ & MAE ($^\circ$) & Hit (\%) & $\Delta_{\mathrm{G+V}-m}$ ($^\circ$) & $p$ \\
+\midrule
+G+V & 39.3 & 54.8 & -- & -- \\
+G & 42.2 & 47.5 & $-2.98$ & 0.281 \\
+G+1 & 42.5 & 51.4 & $-3.22$ & 0.078 \\
+Raw SRP-PHAT & 41.9 & 49.3 & $-2.68$ & 0.469 \\
+Visual smoother (0.6 s) & 38.9 & 55.9 & $+0.38$ & 0.703 \\
+Audio smoother (0.6 s) & 40.6 & 49.7 & $-1.30$ & 0.703 \\
+G+V, no reset & 45.6 & 48.8 & $-6.30$ & 0.031 \\
+G+V, no visual floor & 47.7 & 49.9 & $-8.47$ & 0.094 \\
+G+V, no acoustic floor & 40.6 & 54.0 & $-1.35$ & 0.656 \\
+G+V, no reset or floors & 45.0 & 46.0 & $-5.77$ & 0.391 \\
+Kalman, acoustic only & 43.5 & 45.4 & $-4.20$ & 0.219 \\
+Kalman, nearest candidate & 41.9 & 48.6 & $-2.62$ & 0.328 \\
+Kalman, PDA & 42.6 & 49.3 & $-3.29$ & 0.266 \\
+Hard replacement ($30^\circ$) & 40.2 & 55.3 & $-0.89$ & 0.688 \\
+Hard replacement + Kalman & 42.5 & 50.3 & $-3.23$ & 0.266 \\
+G+V, YOLOX & 37.5 & 56.9 & $+1.79$ & 0.438 \\
+\bottomrule
+\end{tabular*}
+\endgroup

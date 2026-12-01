@@ -1,0 +1,8 @@
+{
+  "frozen_utc": "2026-11-26T14:39:09.978337+00:00",
+  "files": 1434,
+  "manifest_sha256": "edf0501414086d5df0b04397d46ce8ae6625c485de433ce7500f745ce698fe5d",
+  "evaluation_labels_obtained": false,
+  "primary_baseline": "C",
+  "rehearsal": "verification\\rehearsal-freeze-v2\\verified.json"
+}

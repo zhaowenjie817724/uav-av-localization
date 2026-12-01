@@ -1,0 +1,536 @@
+% Springer Nature LaTeX template, version 3.1 (December 2024).
+% Compile with pdfLaTeX, BibTeX, pdfLaTeX, pdfLaTeX.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs,array,tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{placeins}
+\newcommand{\degree}{\ensuremath{^\circ}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\wrap}{\operatorname{wrap}}
+\def\burl#1{\url{#1}}
+\theoremstyle{thmstyleone}
+\newtheorem{proposition}{Proposition}
+\raggedbottom
+
+\begin{document}
+
+\title[Visual correction and federated calibration]{Training-free visual correction and federated calibration for panoramic speaker localization under rotor noise}
+
+\abstract{Rotor interference degrades acoustic speaker localization, while uncertainty derived from a localization filter can remain poorly calibrated across rooms. We combine a training-free visual correction with federated room-level conformal risk control. A circular Bayesian filter combines acoustic bearings with an equal-weight mixture of panoramic person detections, retaining alternative visual candidates and allowing recovery from tracking errors. The same posterior produces angular prediction arcs whose scale is calibrated by aggregating bounded loss curves from separate rooms. On seven held-out STARSS23 rooms, comprising 73 recordings with single-speaker annotations, visual correction reduces the pretrained acoustic network's mean absolute azimuth error from 31.47\degree\ to 27.32\degree\ under added rotor noise at a 15~dB scene-to-noise ratio. The paired reduction is 4.15\degree\ (95\% interval, 1.30--8.79\degree; $p=0.031$), and the 15\degree\ hit rate increases from 56.1\% to 65.5\%. With 16 calibration rooms, room-averaged coverage across four conditions increases from 60.5\% to 81.9\% at an 80\% target, with a mean arc width of 60.2\degree. An integer representation reduces the calibration payload from 1,524 to 191 bytes per room without changing these pooled results. Detector substitution and temporal-filter controls support the contribution of visual information. Real quadcopter recordings identify a distinct limit: large errors persist when rotor self-noise overwhelms the acoustic front end. The approach improves localization and quantifies its uncertainty without retraining the acoustic network.}
+
+\keywords{Audio-visual localization, Circular Bayesian filtering, Conformal risk control, Federated calibration, Rotor noise}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Locating an active speaker is a basic requirement for spatial audio capture, robot audition, and communication systems that must attend to people outside a narrow camera view. A microphone array provides directional evidence even when a face is obscured, whereas a panoramic camera supplies spatially precise candidate locations over the full azimuth range. Combining these measurements is useful in reverberant rooms, where reflections can displace acoustic peaks from the speaker, and near rotating machinery, where an additional directional noise field competes with speech. Public spatial recording datasets now make it possible to examine these effects across rooms and recording sites rather than within a single laboratory arrangement~\cite{Evers2020LOCATA,Shimada2023STARSS23}.
+
+Neural sound event localization and detection (SELD) has substantially improved the extraction of directions from multichannel audio~\cite{Adavanne2019SELDnet,Shimada2021ACCDOA,Shimada2022MultiACCDOA}. Pretrained models further reduce the need to collect task-specific audio at every deployment site~\cite{Shimada2025OpenVocabulary,Hu2025PSELDNets}. Nevertheless, a useful acoustic model can still produce occasional large directional errors under interference. Retraining with noisy examples is one response, but it requires access to training data and computational resources and depends on the match between the training perturbations and the deployment environment. A complementary option is to correct the model's output using visual observations that are already available to the sensing system.
+
+Visual correction introduces an association problem. A person detector identifies people, not the person who is speaking. Selecting the most confident detection can discard the speaker; selecting the person with the greatest image motion can favor a moving listener. A panoramic image can also contain several people at widely separated bearings, making a single Gaussian observation model inappropriate. These considerations motivate a probability distribution over alternative candidate directions, with the acoustic measurement determining which candidates are consistent with speech. A temporal model must retain sufficient flexibility to follow a change of speaker without remaining attached to the previous direction.
+
+Point accuracy alone does not establish how tightly a system should trust its bearing estimate. A narrow posterior may reflect a strong but incorrect combination of measurements. Its nominal probability mass need not equal its observed coverage in another room. Calibration is particularly difficult when many correlated frames come from a small number of rooms: pooling frames can give long recordings disproportionate influence and can obscure variability between environments. In a distributed sensing system, centralizing the corresponding audio, video, and labels may also be undesirable. Room-level calibration therefore calls for both an appropriate statistical unit and a compact representation that can be aggregated across sites.
+
+This study connects these two requirements through one circular posterior. The proposed visual correction combines a pretrained acoustic bearing with an equal-weight mixture of retained person detections. A uniform-reset transition and nonzero observation floors allow the filter to recover from abrupt changes and inconsistent visual evidence. Symmetric angular arcs are then constructed from the complete discrete posterior and calibrated using federated room-level conformal risk control (Fed-CRC). Each room contributes a monotone miscoverage curve; the server selects an arc multiplier using a finite-sample risk correction. Upward integer quantization makes the curves suitable for sum-based secure aggregation while preserving their conservative ordering.
+
+The study contributes an explicit circular formulation for post-processing heterogeneous acoustic front ends, a room-level calibration rule with a quantization argument, and an evaluation that connects point-error improvement to the width and coverage of the resulting prediction arcs. The experiments separate three development rooms, thirteen exploratory rooms, and seven held-out evaluation rooms. They compare acoustic-only temporal filtering, alternative visual detectors, noise-augmented training, and classical tracking variants, and examine both controlled rotor interference and independent quadcopter recordings. This combination allows the contribution of visual information and the limits of calibration to be assessed within the same localization pipeline.
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Acoustic localization and pretrained spatial models}
+
+Classical acoustic localization estimates direction from spatial differences between microphone signals. Steered-response methods remain useful because they expose a directional objective that can be inspected and tracked without model training. Their sensitivity to reverberation, array geometry, and interfering sources has motivated both probabilistic tracking and improved acoustic front ends. The LOCATA benchmark emphasizes the importance of evaluating localization and tracking under realistic movement and room conditions~\cite{Evers2020LOCATA}. Recent work on deconvolution in the spherical harmonic domain provides another route to improving directional resolution at the acoustic stage~\cite{Liu2025SHDClean}.
+
+Learning-based SELD systems jointly estimate sound activity and direction. SELDnet uses convolutional and recurrent processing of multichannel features~\cite{Adavanne2019SELDnet}, while activity-coupled Cartesian direction-of-arrival representations integrate event activity with directional regression~\cite{Shimada2021ACCDOA}. Multi-ACCDOA extends this representation to overlapping events of the same class~\cite{Shimada2022MultiACCDOA}. More recent pretrained and open-vocabulary systems broaden the range of transferable spatial representations~\cite{Shimada2025OpenVocabulary,Hu2025PSELDNets}. We use the output of an open-vocabulary model as the principal acoustic input and retain its parameters throughout evaluation. Consequently, the relevant comparison is the incremental value of a post-processing layer attached to an already capable localizer.
+
+\subsection{Audio-visual association and posterior fusion}
+
+Audio-visual tracking combines the complementary spatial and temporal information provided by microphones and cameras. Probabilistic approaches represent uncertainty in source location and data association explicitly~\cite{GaticaPerez2007Audiovisual,Ban2021Variational}. Multi-speaker methods extend the state and observation models to handle concurrent sources and uncertain associations~\cite{Qian2019MultiSpeaker,Qian2022Concurrent}. Visual information also supports diarization by linking acoustic activity to visible people~\cite{Gebru2018Diarization}. These problems involve identity, concurrency, and appearance information beyond the single-active-speaker azimuth task considered here.
+
+Recent audio-visual SELD studies incorporate visual supervision or combine learned modalities to improve localization~\cite{Berghi2024Fusion,Berghi2024VisualSupervision}. Jiang et al.~\cite{Jiang2024AudioVisualFusion} also investigate video-guided decision fusion, demonstrating that visual post-processing is a viable alternative to joint training. The present method builds on this direction through a fully specified circular recursion. It retains multiple visual candidates, uses a uniform observation component to tolerate missing or misleading detections, and derives both the point estimate and the uncertainty arc from the resulting posterior. Comparing equal weights with activity-based weights examines the association assumption directly.
+
+\subsection{Rotor interference and drone audition}
+
+Rotor self-noise differs from ordinary diffuse background noise. It contains strong tonal and broadband components, changes with rotor operation, and interacts with microphone placement and vehicle motion. DREGON and AVQ provide recordings for studying sound localization on aerial platforms~\cite{Strauss2018DREGON,Wang2019Quadcopter}. Work on airborne acoustic sensing and flying-drone localization addresses the resulting challenges at the signal acquisition and enhancement stages~\cite{Wang2018AcousticSensing,Wang2022FlyingDrone}; the recent review by Chevtchenko et al.~\cite{Chevtchenko2025Review} surveys this broader setting.
+
+Controlled addition of recorded rotor noise and direct evaluation on a flying platform answer different questions. The former allows the interference level to be varied while preserving the room, speaker, and camera configuration. The latter includes the coupled effects of platform motion, self-noise, microphone installation, and visual sensing. We use the controlled setting to measure the incremental effect of visual correction and the AVQ sequences to examine transfer when those acoustic conditions change together.
+
+\subsection{Conformal calibration in clustered and distributed data}
+
+Conformal prediction calibrates prediction sets using held-out observations and an exchangeability assumption~\cite{Angelopoulos2021Conformal}. Conformal risk control extends this framework to bounded losses that vary monotonically with a tuning parameter~\cite{Angelopoulos2024CRC}. Direction-of-arrival applications have likewise considered calibrated uncertainty and risk-controlled localization~\cite{Khurjekar2023Conformal,Rozenfeld2026RiskControl}. For room recordings, the choice of calibration unit is consequential because neighboring frames share the same reverberation, sensor geometry, and often the same speaker trajectory.
+
+Distributed conformal methods address calibration without moving the complete dataset to one location. Lu et al.~\cite{Lu2023FedCP} study distribution-free uncertainty in federated settings, and Humbert et al.~\cite{Humbert2023OneShotFCP} develop one-shot federated conformal prediction using quantile summaries. These methods establish that compact distributed calibration is possible. Our formulation uses a room-averaged loss curve as the communicated object and applies the conformal risk correction to rooms. Unlike model-parameter averaging~\cite{McMahan2017FedAvg}, the aggregation changes the scale of prediction arcs rather than the acoustic network. Its additive integer representation can be combined with secure aggregation protocols such as that of Bonawitz et al.~\cite{Bonawitz2017SecAgg}.
+
+\section{Method}\label{sec:method}
+
+\subsection{Observations and circular representation}
+
+The target is the azimuth of one active speaker relative to a co-located microphone array and panoramic camera. Angles lie in $[-\pi,\pi)$, with circular distance
+\begin{equation}
+d_{\circ}(a,b)=\left|\operatorname{atan2}\{\sin(a-b),\cos(a-b)\}\right|.
+\label{eq:distance}
+\end{equation}
+We represent the state on $M=120$ equally spaced azimuths $\Theta=\{\theta_m\}_{m=1}^{M}$, giving a grid spacing of $3\degree$. The probability mass vector $p_t$ describes uncertainty over these directions. The observation index follows the dataset's 100~ms annotation grid; the evaluation described in Section~\ref{sec:experiments} scores every second grid point. For successive processed indices $f_{t-1}$ and $f_t$, the elapsed time is $\Delta t=0.1(f_t-f_{t-1})$ seconds.
+
+The acoustic input $z_t^{\mathrm a}$ is a bearing rather than a calibrated probability distribution. For the pretrained open-vocabulary SELD model~\cite{Shimada2025OpenVocabulary}, we choose the output track with the largest product of activity and speech-category similarity and compute its horizontal bearing from the predicted direction vector. This readout is selected on the development rooms. The acoustic model uses 2.55~s input windows with a central 2.40~s output segment. The posterior recursion below is causal with respect to the bearings it receives; the acoustic network's windowing remains part of the upstream latency.
+
+For each panoramic video frame, a person detector supplies bounding boxes. Their horizontal centers $x_{t,j}$ are projected to azimuth by
+\begin{equation}
+v_{t,j}=\wrap\!\left[2\pi\left(\frac{1}{2}-\frac{x_{t,j}}{W}\right)\right],
+\label{eq:projection}
+\end{equation}
+where $W$ is image width and $\wrap$ maps angles into $[-\pi,\pi)$. The closest available video observation no later than the audio observation is used. The principal detector is Faster R-CNN with a MobileNetV3-Large-320-FPN backbone~\cite{Ren2017FasterRCNN,Howard2019MobileNetV3}; YOLOX-tiny provides an independent detector substitution~\cite{Ge2021YOLOX}. Up to eight retained candidates form $\mathcal V_t=\{v_{t,j}\}_{j=1}^{J_t}$. Candidate retention uses detection and image-activity scores, but the proposed likelihood assigns equal weights within the retained set. It does not require identity tracking or a lip-motion classifier.
+
+Figure~\ref{fig:method} shows how the point estimate and calibrated arc share the same posterior. All angular scales in the equations are expressed in radians; degree values are used when reporting parameters and results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig1_method.pdf}
+\caption{Circular posterior correction and room-level calibration. \textbf{a} Acoustic bearings and panoramic person detections update a shared circular posterior, which yields a point estimate and a raw uncertainty arc. \textbf{b} Illustrative peak-normalized likelihoods and posterior show the treatment of two visual candidates; the shaded arc is schematic. \textbf{c} Calibration rooms evaluate miscoverage curves locally. Their aggregate selects an arc multiplier using a finite-sample correction, while recordings and reference labels remain local.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Temporal prediction with recovery from direction changes}
+
+The transition combines local angular diffusion with a uniform reset. For elapsed time $\Delta t$, define
+\begin{align}
+K_{ij}(\Delta t)&=\exp\!\left[-\frac{d_{\circ}(\theta_i,\theta_j)^2}{2\sigma_w^2\Delta t}\right],\label{eq:kerneltransition}\\
+T_{ij}(\Delta t)&=e^{-\gamma\Delta t}\frac{K_{ij}(\Delta t)}{\sum_{m=1}^{M}K_{im}(\Delta t)}+\frac{1-e^{-\gamma\Delta t}}{M}.
+\label{eq:transition}
+\end{align}
+We use a diffusion scale $\sigma_w=15\degree/\sqrt{\mathrm s}$ and reset rate $\gamma=0.2\,\mathrm s^{-1}$. The predicted distribution is $\widetilde p_t=p_{t-1}T(\Delta t)$. Local diffusion favors continuity, while the reset term assigns nonzero probability to a new direction anywhere on the circle. Its strength increases with the elapsed time, allowing a longer observation gap to weaken the influence of the preceding state.
+
+The filter starts from a uniform distribution when the first valid acoustic bearing becomes available. No point estimate is produced before that observation. Transition matrices are cached by elapsed time, avoiding repeated construction for the regular observation cadence.
+
+\subsection{Acoustic and multi-candidate visual likelihoods}
+
+For a bearing $\mu$ and kernel scale $\sigma$, let
+\begin{equation}
+\psi(\theta;\mu,\sigma)=
+\frac{\exp\{[\cos(\theta-\mu)-1]/\sigma^2\}}
+{M^{-1}\sum_{m=1}^{M}\exp\{[\cos(\theta_m-\mu)-1]/\sigma^2\}}.
+\label{eq:vm}
+\end{equation}
+This mean-normalized von Mises-type kernel has unit average over the grid. A constant component can therefore be mixed with it without changing the scale of that component as the grid resolution changes. The acoustic likelihood is
+\begin{equation}
+\ell_t^{\mathrm a}(\theta)=\varepsilon_{\mathrm a}+(1-\varepsilon_{\mathrm a})\psi(\theta;z_t^{\mathrm a},\sigma_{\mathrm a}),
+\label{eq:audio}
+\end{equation}
+with $\sigma_{\mathrm a}=12\degree$ and $\varepsilon_{\mathrm a}=0.2$. These are the observation-model scale and clutter floor, respectively. They do not imply that the acoustic network has a Gaussian error distribution. When a valid acoustic bearing is unavailable after initialization, $\ell_t^{\mathrm a}$ is set to one.
+
+The visual likelihood averages the retained candidate kernels:
+\begin{equation}
+\ell_t^{\mathrm v}(\theta)=\varepsilon_{\mathrm v}+\frac{1-\varepsilon_{\mathrm v}}{J_t}
+\sum_{j=1}^{J_t}\psi(\theta;v_{t,j},\sigma_{\mathrm v}),
+\label{eq:visual}
+\end{equation}
+where $\sigma_{\mathrm v}=8\degree$ and $\varepsilon_{\mathrm v}=0.5$. When $J_t=0$, the visual likelihood is one and the update uses the acoustic observation alone. The uniform component permits probability away from all detected people. This matters when the speaker is missed, partially occluded, or represented by an inaccurate bounding box. Equal weighting preserves competing visible hypotheses until the acoustic likelihood and temporal prediction resolve their relative plausibility.
+
+The update is
+\begin{equation}
+p_t(\theta_m)=\frac{\widetilde p_t(\theta_m)\ell_t^{\mathrm a}(\theta_m)\ell_t^{\mathrm v}(\theta_m)}
+{\sum_{j=1}^{M}\widetilde p_t(\theta_j)\ell_t^{\mathrm a}(\theta_j)\ell_t^{\mathrm v}(\theta_j)}.
+\label{eq:update}
+\end{equation}
+The factorized observation model is an approximation for the supplied bearings and detections. The resulting arcs are subsequently calibrated against observed directional errors.
+
+For comparison, activity-weighted fusion replaces $1/J_t$ in Eq.~\eqref{eq:visual} with softmax weights. The score is the head-region image-difference activity plus $0.05$ times the detector score, and the softmax temperature is 0.02. Kernel scales, floors, and temporal dynamics are unchanged. Thus, the comparison tests the value of redistributing probability among retained candidates rather than changing the detector or temporal filter.
+
+\subsection{Point estimates and symmetric posterior arcs}
+
+The reported bearing minimizes posterior circular absolute error:
+\begin{equation}
+\widehat\theta_t=\argmin_{\theta\in\Theta}\sum_{m=1}^{M}d_{\circ}(\theta,\theta_m)p_t(\theta_m).
+\label{eq:estimate}
+\end{equation}
+If several grid points have the same minimum risk, the point nearest the previous estimate is selected; the first estimate uses the acoustic bearing as the tie-breaking reference. This circular $L_1$ rule aligns the point estimate with the absolute-error evaluation criterion~\cite{Mardia2000Directional}.
+
+For nominal probability mass $\beta$, the raw symmetric arc radius is
+\begin{equation}
+r_t(\beta)=\min\!\left\{\pi,\inf\!\left\{r\geq0:
+\sum_{m:d_{\circ}(\widehat\theta_t,\theta_m)\leq r}p_t(\theta_m)\geq\beta\right\}+\frac{\pi}{M}\right\}.
+\label{eq:radius}
+\end{equation}
+The half-cell term $\pi/M=1.5\degree$ accounts for the angular grid. The construction uses the complete discrete posterior, including secondary modes, but returns one symmetric arc rather than a potentially disconnected highest-posterior-density set. Its width is $2r_t(\beta)$. Because the observation model is approximate, the enclosed posterior mass is not itself an empirical coverage guarantee.
+
+\subsection{Federated room-level conformal risk control}\label{sec:crc}
+
+For a multiplier $\lambda\geq1$, define the prediction arc
+\begin{equation}
+\mathcal A_t(\lambda)=\{\theta:d_{\circ}(\widehat\theta_t,\theta)\leq
+\min[\pi,\lambda r_t(1-\alpha)]\},
+\label{eq:arc}
+\end{equation}
+where $\alpha$ is target miscoverage. Increasing $\lambda$ produces nested arcs. Each calibration room $k$ computes its loss by averaging misses within recordings, across recordings within each condition, and then across conditions:
+\begin{equation}
+L_k(\lambda)=\frac{1}{|\mathcal C_k|}\sum_{c\in\mathcal C_k}
+\frac{1}{|\mathcal R_{k,c}|}\sum_{r\in\mathcal R_{k,c}}
+\frac{1}{|\mathcal T_r|}\sum_{t\in\mathcal T_r}
+\ind\{\theta_t^\star\notin\mathcal A_t(\lambda)\}.
+\label{eq:roomloss}
+\end{equation}
+Here $\mathcal C_k$ denotes evaluated conditions, $\mathcal R_{k,c}$ the eligible recordings, and $\mathcal T_r$ the scored frames. A condition-specific calibration uses a single condition in this expression. The loss lies in $[0,1]$ and is non-increasing in $\lambda$. This construction gives each room one risk curve regardless of its number of recordings or frames.
+
+The shared multiplier grid is $\Lambda=\{1.00,1.05,\ldots,20.00\}$, containing $B=381$ points. For $K$ rooms, the server selects
+\begin{equation}
+\widehat\lambda=\min\left\{\lambda_b\in\Lambda:
+\frac{\sum_{k=1}^{K}L_k(\lambda_b)+1}{K+1}\leq\alpha\right\}.
+\label{eq:crc}
+\end{equation}
+The finite-sample correction distinguishes this rule from selecting a multiplier using the empirical room mean alone~\cite{Angelopoulos2024CRC}. Each room needs to communicate only its loss values on the common grid; the original recordings, labels, and individual residuals remain local. The server returns one multiplier for the chosen estimator, probability level, and calibration scope.
+
+For $q$-bit communication, let $Q=2^q-1$ and encode
+\begin{equation}
+u_{k,b}=\lceil QL_k(\lambda_b)\rceil,\qquad
+\widetilde L_k(\lambda_b)=u_{k,b}/Q.
+\label{eq:quantization}
+\end{equation}
+The server uses $\sum_k u_{k,b}/Q$ in Eq.~\eqref{eq:crc}. Upward rounding preserves monotonicity and ensures $\widetilde L_k\geq L_k$. Only the integer sums are needed, so the vectors are compatible with secure aggregation~\cite{Bonawitz2017SecAgg}. The experiments evaluate this numerical encoding and aggregation, without measuring a cryptographic communication protocol.
+
+\begin{proposition}[Room-level risk control with upward quantization]
+\label{prop:crc}
+Suppose a common fixed predictor produces exchangeable loss curves for the $K$ calibration rooms and a new room. Let the losses be bounded by one and non-increasing on the ordered grid, with a terminal grid point having zero loss almost surely. If $\alpha\geq1/(K+1)$, selecting the smallest feasible grid point using the upward-quantized losses gives
+\begin{equation}
+\mathbb E[L_{K+1}(\widehat\lambda_q)]\leq\alpha.
+\label{eq:guarantee}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The quantized losses are exchangeable, bounded by one, and non-increasing, and share the zero-loss terminal point. Applying conformal risk control to these losses gives $\mathbb E[\widetilde L_{K+1}(\widehat\lambda_q)]\leq\alpha$~\cite{Angelopoulos2024CRC}. Since $L_k(\lambda_b)\leq\widetilde L_k(\lambda_b)$ at every grid point, the same upper bound holds for the unquantized loss.
+\end{proof}
+
+Equation~\eqref{eq:guarantee} concerns expected room-averaged miscoverage in a new exchangeable room. It does not assert conditional coverage for every room or every site. The finite grid used in the implementation can also exhaust its range: if Eq.~\eqref{eq:crc} has no feasible point, the implementation returns $\lambda=20$ and records saturation. This finite endpoint need not produce a full circle, so a saturated result is reported as such and is outside the stated guarantee. In particular, $K=3$ cannot yield a feasible threshold at an 80\% target because $1/(K+1)=0.25$. Likewise, with $K=16$, a 95\% target is below the finite-sample risk floor $1/17$.
+
+Algorithm~\ref{alg:method} summarizes the posterior recursion and calibration steps.
+
+\begin{algorithm}[t]
+\caption{Posterior correction and distributed arc calibration}
+\label{alg:method}
+\begin{algorithmic}[1]
+\Require Bearings $z_t^{\mathrm a}$, visual sets $\mathcal V_t$, grid $\Theta$, target $1-\alpha$
+\State Initialize a uniform posterior at the first valid acoustic bearing
+\For{each observation time from initialization onward}
+  \State Predict $\widetilde p_t$ using Eq.~\eqref{eq:transition}; use the uniform prior at initialization
+  \State Form acoustic and visual likelihoods using Eqs.~\eqref{eq:audio}--\eqref{eq:visual}
+  \State Normalize their product with $\widetilde p_t$ using Eq.~\eqref{eq:update}
+  \State Compute $\widehat\theta_t$ and $r_t(1-\alpha)$ using Eqs.~\eqref{eq:estimate}--\eqref{eq:radius}
+\EndFor
+\For{each calibration room $k$, locally}
+  \State Evaluate $L_k(\lambda_b)$ and encode $u_{k,b}$ for all shared grid points
+\EndFor
+\State Aggregate $\sum_k u_{k,b}$ and find the first feasible point in Eq.~\eqref{eq:crc}
+\State If none exists, return the largest multiplier with a saturation flag
+\State Apply the selected multiplier to new posterior arcs using Eq.~\eqref{eq:arc}
+\end{algorithmic}
+\end{algorithm}
+
+The dense filter update and circular $L_1$ readout require $O(M^2+J_tM)$ operations per observation. With the fixed 120-bin grid, the incremental cost is small relative to acoustic-network or detector inference. Calibration communicates $Bq/8$ payload bytes per room for each estimator, nominal level, and scope. For $B=191$ and $q=8$, this is 191 bytes; sending multiple levels or condition-specific curves increases the payload accordingly. Cryptographic setup, masking, and transport overhead are additional to these data-vector sizes.
+
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Data, room separation, and perturbations}
+
+The principal evaluation uses STARSS23, a collection of synchronized spatial audio and panoramic video recorded in Tampere and Tokyo~\cite{Shimada2023STARSS23,Politis2026STARSS23Data}. Three rooms, containing 20 recordings, are used for filter parameters and acoustic readout selection. Thirteen additional rooms, containing 127 recordings, support exploratory comparisons. The seven evaluation rooms are excluded from these choices and contain 79 recordings, of which 73 provide single-speaker scoring frames. The resulting evaluation contains 64,901 scored frames. The other six recordings do not provide eligible single-speaker frames and are not included in the point-error averages. The 3 development and 13 exploratory rooms together form the 16-room calibration pool.
+
+We evaluate four conditions. The unperturbed condition uses the original audio and video. The rotor-noise condition adds recorded AVQ rotor noise~\cite{Wang2021AVQNoise} through a four-plane-wave spatial mixture at a scene-to-added-noise power ratio of 15~dB. This ratio uses the total scene waveform power rather than isolated speech power. Noise recordings used for augmentation and evaluation are separated: recordings n116--n120 are used for training augmentation and n121--n122 for the evaluation perturbation. The pretrained model receives first-order Ambisonic audio, whereas the conventional and in-domain network baselines use microphone-array channels.
+
+The occlusion condition masks a sector covering 25\% of the panorama width and the middle 60\% of its height with gray value 127. Sector location is determined from the recording identifier and a fixed seed. The combined condition applies both perturbations. These conditions isolate acoustic degradation, visual degradation, and their interaction while retaining the same underlying scene. A separate ten-level noise sweep on the development rooms characterizes performance from $+30$ to $-20$~dB.
+
+External evaluation uses seven AVQ sequences~\cite{Wang2019Quadcopter}, including three with muted rotors and four with constant or varying rotor operation. The conventional acoustic and visual filters are applied without AVQ-specific parameter tuning. This experiment evaluates transfer of the filtering construction under a different recording arrangement; it does not reuse the pretrained-network comparison from STARSS23.
+
+\subsection{Comparators and implementation}
+
+We denote the pretrained acoustic network by S, its acoustic-only temporal filter by S+T, and the proposed visual correction by S+V. The S+T control uses the same temporal transition, acoustic observation model, and point readout as S+V, with the visual likelihood set to one. The principal S+V result uses Faster R-CNN; the YOLOX variant changes the person detector while retaining the posterior update.
+
+The conventional acoustic-only circular filter is denoted G. Its multi-candidate visual version is G+V, its single-candidate version is G+1, and its activity-weighted version is G+M. All use steered response power with phase transform (SRP-PHAT) for the acoustic bearing. Additional comparators include gated Kalman variants, nearest-neighbor and probabilistic data association (PDA), a 30\degree\ replacement rule, and a 0.6~s fixed-lag smoother. The latter uses future observations and serves as a noncausal reference. Component ablations remove the uniform reset, visual clutter floor, or acoustic clutter floor individually.
+
+Two in-domain audio-visual networks provide training-based comparisons. C is trained on the official development split, and N uses the same architecture with rotor-noise augmentation. Each is evaluated over three training seeds, with seed results averaged within a recording. Applying the same visual correction to C and N tests whether post-processing remains useful alongside noise augmentation. These networks are supplementary comparators; the principal acoustic baseline is the publicly pretrained model S.
+
+For uncertainty, we compare raw posterior arcs, frame-pooled split conformal calibration, empirical scaling using the three development rooms, empirical room-mean calibration using all 16 rooms, and Fed-CRC. The empirical room method omits the $+1$ correction in Eq.~\eqref{eq:crc}; we call it Empirical rooms to distinguish it from neural-network parameter averaging. Pooled calibration averages all four conditions within each room, while condition-specific calibration estimates a separate multiplier for each perturbation setting. Calibration is evaluated at 50\%, 80\%, and 90\% nominal levels, with 80\% as the main reporting target.
+
+\subsection{Metrics and statistical analysis}
+
+Point metrics are circular mean absolute error (MAE), the percentage of errors within 15\degree, and the percentage exceeding 30\degree. Frame metrics are averaged within each recording and then equally across recordings. Paired effects use frames where both compared methods produce valid outputs. Consequently, a paired effect can differ slightly from subtracting two independently averaged performance levels. Coverage and mean arc width use the hierarchy in Eq.~\eqref{eq:roomloss} and are finally averaged equally across rooms.
+
+For paired inference, all differences from the same room receive the same sign in an exact two-sided sign-flip test. The statistic retains recording weights, but sign assignments are made over the seven rooms rather than the individual frames. All $2^7$ assignments are enumerated, and 95\% intervals are obtained by test inversion. This approach respects room clustering; its randomization interpretation requires sign symmetry of room contributions under the null~\cite{Canay2017Randomization}. The smallest attainable two-sided $p$ value is $2/128$, reported as 0.016. Training seeds and video frames are not counted as independent replicates.
+
+The principal comparison is S+V versus S under rotor noise. It is followed in a fixed testing order by G+V versus G, S+V versus S without perturbation, G+V versus G+1, and C+V versus C. Advancement requires both a negative paired effect and $p\leq0.05$; testing stops at the first comparison that fails this criterion~\cite{Westfall2001FixedSequence}. The order was selected using the exploratory rooms before evaluation annotations were accessed. Earlier exploratory emphasis on activity weighting was abandoned after it increased error. Remaining comparisons, including detector substitution, calibration, and system ablations, are interpreted as supplementary analyses.
+
+\subsection{Point accuracy and the contribution of vision}\label{sec:accuracy}
+
+Under 15~dB rotor interference, visual correction reduces the pretrained network's recording-averaged MAE from 31.47\degree\ to 27.32\degree. The paired effect is $-4.15\degree$ with a 95\% interval of $[-8.79,-1.30]\degree$ and $p=0.031$; six of seven rooms improve (Fig.~\ref{fig:accuracy}). The 15\degree\ hit rate increases from 56.1\% to 65.5\%, while the fraction of errors above 30\degree\ decreases from 26.8\% to 23.8\%. Acoustic-only temporal filtering reaches 30.61\degree, showing that temporal smoothing contributes some improvement but leaves a larger residual error than visual correction.
+
+\begin{table}[t]
+\caption{Paired localization comparisons on the seven evaluation rooms. Effects are method minus reference, in degrees; negative values favor the first method. Intervals and two-sided $p$ values use room-level sign flips. The first five rows follow the specified testing order; only the first meets the sequential criterion before testing stops at the second. The activity-weighted row is an additional comparison.}
+\label{tab:comparisons}
+\centering\small
+% BEGIN TABLE comparisons
+% Recording-equal paired effects; rooms is the number improved out of seven. G+M uses motion weights.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlrc@{}}
+\toprule
+Comparison & Condition & $\Delta$MAE ($^\circ$) & 95\% interval & $p$ & Rooms \\
+\midrule
+S+V $-$ S & Rotor noise & $-4.15$ & $[-8.79, -1.30]$ & 0.031 & 6/7 \\
+G+V $-$ G & Unperturbed & $-2.98$ & $[-12.70, +3.59]$ & 0.281 & 6/7 \\
+S+V $-$ S & Unperturbed & $-2.04$ & $[-3.96, -0.25]$ & 0.031 & 6/7 \\
+G+V $-$ G+1 & Unperturbed & $-3.22$ & $[-5.32, +0.21]$ & 0.078 & 6/7 \\
+C+V $-$ C & Unperturbed & $-2.40$ & $[-5.84, +1.59]$ & 0.219 & 5/7 \\
+G+M $-$ G+V & Unperturbed & $+1.90$ & $[-0.95, +3.93]$ & 0.156 & 2/7 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE comparisons
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig2_correction.pdf}
+\caption{Visual correction across rooms, detectors, and conditions. \textbf{a} Paired room-mean MAE for S and S+V with Faster R-CNN under 15~dB rotor noise. Each segment denotes one room; annotations give its change in MAE. \textbf{b} Recording-weighted effects relative to S for two detectors. Whiskers are 95\% intervals from room-level sign-flip test inversion. Negative values favor visual correction. The Faster R-CNN rotor-noise contrast is the principal comparison; the others describe sensitivity to condition and detector.}
+\label{fig:accuracy}
+\end{figure}
+
+The conventional G+V filter has a smaller and less consistent advantage over G in the unperturbed condition. Its paired effect is $-2.98\degree$, with interval $[-12.70,3.59]\degree$ and $p=0.281$ (Table~\ref{tab:comparisons}). Six rooms improve, but the remaining room increases error by 5.94\degree. The fixed testing sequence therefore stops at this comparison. The subsequent unperturbed S+V effect, $-2.04\degree$ with $p=0.031$, is supplementary evidence. The difference between these front ends is also apparent in their absolute errors: even after correction, the conventional filter remains less accurate than the pretrained network (Table~\ref{tab:performance}).
+
+\begin{table}[t]
+\caption{Absolute localization performance on the seven evaluation rooms. Each cell reports MAE in degrees / 15\degree\ hit rate in percent, averaged equally across recordings. C and N are in-domain networks without and with noise augmentation; S is the pretrained acoustic network. V denotes equal-weight visual correction, T acoustic-only temporal filtering, and G+1 the single-candidate conventional filter. FRCNN denotes Faster R-CNN; YOLOX denotes YOLOX-tiny.}
+\label{tab:performance}
+\centering\small
+% BEGIN TABLE performance
+% Each cell gives recording-equal MAE (degrees) / hit rate within 15 degrees (percent).
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Estimator & Unperturbed & Rotor noise & Occlusion & Noise + occl. \\
+\midrule
+G & 42.2 / 47.5 & 52.8 / 35.3 & 42.2 / 47.5 & 52.8 / 35.3 \\
+G+1 & 42.5 / 51.4 & 50.7 / 44.5 & 45.6 / 47.8 & 52.9 / 41.2 \\
+G+V & 39.3 / 54.8 & 50.8 / 44.6 & 42.5 / 50.9 & 53.7 / 40.8 \\
+C & 40.4 / 36.0 & 44.1 / 31.0 & 40.7 / 36.5 & 44.9 / 31.0 \\
+C+V & 38.0 / 50.0 & 41.8 / 44.7 & 39.4 / 47.7 & 43.2 / 41.2 \\
+N & 37.5 / 38.6 & 38.7 / 36.6 & 37.9 / 37.8 & 38.6 / 36.3 \\
+N+V & 35.3 / 52.0 & 36.8 / 50.6 & 37.2 / 48.7 & 38.3 / 47.2 \\
+S & 24.3 / 61.7 & 31.5 / 56.1 & 24.3 / 61.7 & 31.5 / 56.1 \\
+S+T & 24.2 / 62.3 & 30.6 / 57.2 & 24.2 / 62.3 & 30.6 / 57.2 \\
+S+V (FRCNN) & 22.3 / 69.5 & 27.3 / 65.5 & 23.4 / 67.7 & 28.9 / 64.0 \\
+S+V (YOLOX) & 22.0 / 70.9 & 27.2 / 67.4 & 22.4 / 69.3 & 28.3 / 65.0 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE performance
+\end{table}
+
+Changing the detector from Faster R-CNN to YOLOX-tiny preserves the noisy-condition gain. The YOLOX version reaches 27.21\degree\ MAE, with a paired effect of $-4.26\degree$ relative to S and improvement in all seven rooms ($p=0.016$). Its unperturbed MAE is 21.98\degree, and its combined noise-and-occlusion MAE is 28.29\degree. The corresponding Faster R-CNN values are 22.26\degree\ and 28.86\degree. The benefit persists with both tested detectors.
+
+Occlusion reduces the benefit of the Faster R-CNN correction. Under occlusion alone, its paired effect is $-0.89\degree$ with $p=0.781$, compared with $-2.04\degree$ without perturbation. Under combined noise and occlusion, the effect is $-2.61\degree$ with $p=0.172$. The separate acoustic and visual perturbations therefore produce different failure patterns: stronger acoustic interference creates more opportunity for reliable visual cues to help, whereas hiding visual candidates weakens that correction.
+
+The activity-weighted control increases unperturbed MAE relative to equal weighting by 1.90\degree\ for G+V ($p=0.156$) and 2.66\degree\ for S+V ($p=0.016$). No evaluation room improves in the latter comparison. Noise augmentation provides a separate benefit: N improves on C by 5.44\degree\ under rotor noise ($p=0.031$), and adding visual correction to either network further improves the 15\degree\ hit rate. Across the four conditions, these hit-rate gains range from 10.2 to 14.0 percentage points. Thus, the visual update remains useful alongside a training-based robustness measure.
+
+\subsection{Coverage and angular resolution}\label{sec:coverage}
+
+Raw S+V arcs cover 60.5\% of scored directions at an 80\% nominal target when averaged equally across the evaluation rooms and four conditions. Frame-pooled calibration raises coverage to 68.4\%, and empirical room calibration reaches 73.1\%. Fed-CRC reaches 81.9\% with a mean width of 60.2\degree\ (Table~\ref{tab:calibration}). Scaling using only three development rooms also exceeds the target, but its 95.5\degree\ arcs are wider. Under the rotor-noise condition alone, Fed-CRC reaches 82.6\% coverage and 69.9\degree\ width.
+
+\begin{table}[t]
+\caption{Calibration of S+V at an 80\% nominal target. Coverage (Cov.) is in percent and arc width is in degrees; both are averaged equally across rooms. Pooled calibration averages the four conditions within each room. The noise columns use condition-specific calibration. Empirical rooms uses the same 16-room pool as Fed-CRC without its finite-sample correction.}
+\label{tab:calibration}
+\centering\small
+% BEGIN TABLE calibration
+% S+V, 80% target; room-equal summaries. Noise calibrators are condition-specific.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{All four conditions} & \multicolumn{2}{c}{Rotor noise} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Calibration & Cov. (\%) & Width ($^\circ$) & Cov. (\%) & Width ($^\circ$) \\
+\midrule
+Raw arcs & 60.5 & 28.1 & 60.9 & 28.7 \\
+Frame-pooled CP & 68.4 & 36.3 & 70.7 & 38.3 \\
+Empirical room average & 73.1 & 41.4 & 75.5 & 47.1 \\
+Three-room calibration & 87.8 & 95.5 & 88.6 & 116.7 \\
+Fed-CRC & 81.9 & 60.2 & 82.6 & 69.9 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE calibration
+\end{table}
+
+At a 90\% target, pooled S+V coverage is 95.3\% and mean width is 192.3\degree. The large increase in width reflects the cost of covering the distribution's difficult tail. At a 50\% target, the corresponding coverage is 48.7\%. Calibration results also depend on the acoustic front end: G+V reaches only 77.8\% pooled coverage at the 80\% target, with 152.0\degree\ arcs. The finite evaluation does not attain the target for every estimator or nominal level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig3_calibration.pdf}
+\caption{Calibration trade-offs at an 80\% nominal target. \textbf{a} Room-averaged coverage and arc width for S+V. Open symbols show pooled conditions and filled symbols show rotor noise; segments connect scopes for the same method. \textbf{b,c} Coverage and width versus calibration-room count $K$. Error bars show one standard deviation across 200 random subsets for $K<16$; $K=16$ uses the full pool. Open Fed-CRC symbols at $K=3$ indicate finite-grid saturation, for which no feasible conformal threshold exists. Dashed coverage lines mark 80\%.}
+\label{fig:calibration}
+\end{figure}
+
+Visual correction also changes the width needed at a common nominal target. Under rotor noise, separately calibrated 80\% S+T and S+V arcs have observed coverages of 84.4\% and 82.6\%, with room-averaged widths of 83.8\degree\ and 69.9\degree, respectively. The recording-weighted paired width difference is $-12.93\degree$ (95\% interval $[-18.95,-7.42]\degree$, $p=0.016$), with narrower arcs in all seven rooms. The paired difference uses recording weights and therefore is not the subtraction of the two room-averaged widths. Table~\ref{tab:width} reports the same analysis across the other conditions and nominal levels.
+
+\begin{table}[t]
+\caption{Paired arc-width change for S+V relative to S+T after separate calibration at the same nominal target. The effect and interval are recording-weighted; inference flips complete room contributions. Negative values favor S+V. These comparisons do not match the observed coverage of the two estimators. Pooled denotes one calibration across the four conditions; other rows use condition-specific calibration.}
+\label{tab:width}
+\centering\small
+% BEGIN TABLE width
+% S+V minus S+T, recording-equal paired arc widths, same nominal target; rooms narrowed out of seven.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrc@{}}
+\toprule
+Condition & Target (\%) & $\Delta$width ($^\circ$) & 95\% interval & $p$ & Rooms \\
+\midrule
+All conditions & 80 & $-5.55$ & $[-11.52, +0.37]$ & 0.109 & 6/7 \\
+All conditions & 90 & $-5.74$ & $[-16.02, +6.59]$ & 0.266 & 6/7 \\
+Unperturbed & 80 & $-5.87$ & $[-10.85, -0.01]$ & 0.047 & 6/7 \\
+Rotor noise & 80 & $-12.93$ & $[-18.95, -7.42]$ & 0.016 & 7/7 \\
+Rotor noise & 90 & $-17.91$ & $[-31.95, -3.10]$ & 0.031 & 6/7 \\
+Occlusion & 80 & $+1.37$ & $[-5.55, +9.12]$ & 0.906 & 4/7 \\
+Noise + occlusion & 80 & $-5.03$ & $[-10.67, +2.50]$ & 0.094 & 5/7 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE width
+\end{table}
+
+At the pooled 80\% target, the paired width effect is $-5.55\degree$, but its interval includes zero ($p=0.109$). Under occlusion alone, the effect is $+1.37\degree$ with $p=0.906$. The strongest evidence for narrower arcs is therefore associated with the noisy acoustic condition in which visual correction also improves point accuracy, rather than with uniform improvement across all perturbations.
+
+\subsection{Calibration size, payload, and computation}\label{sec:system}
+
+Figure~\ref{fig:calibration} examines the number of calibration rooms using 200 random subsets for each $K<16$ and the full pool for $K=16$. At the 80\% noise target, increasing $K$ from 5 to 16 reduces mean Fed-CRC arc width from 209.9\degree\ to 69.9\degree, while mean coverage changes from 94.9\% to 82.6\%. For $K=8$ and $K=12$, respectively, 98\% and 94\% of subsets attain at least 80\% coverage on the fixed evaluation rooms. Variation over subsets measures sensitivity to calibration composition. At $K=3$, all selections saturate at the maximum multiplier; the resulting 99.9\% coverage and 340.2\degree\ width represent nearly uninformative arcs rather than a feasible conformal solution.
+
+\begin{table}[t]
+\caption{Encoded calibration payload and resulting S+V performance at an 80\% target. Grid is the number of multiplier points; bytes are per room, estimator, level, and scope. Performance cells give coverage (\%) / mean width (degrees). Integer values are rounded upward. The payload excludes cryptographic and transport overhead.}
+\label{tab:communication}
+\centering\small
+% BEGIN TABLE communication
+% S+V, 80% target. Last two columns: coverage (%) / width (degrees), room-equal. Payload excludes protocol overhead.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrr@{}}
+\toprule
+Grid points & Encoding & Bytes & All conditions & Rotor noise \\
+\midrule
+381 & float32 & 1524 & 81.9 / 60.2 & 82.6 / 69.9 \\
+381 & uint16 & 762 & 81.9 / 60.2 & 82.6 / 69.9 \\
+191 & uint8 & 191 & 81.9 / 60.2 & 82.9 / 72.0 \\
+96 & uint8 & 96 & 82.5 / 62.4 & 82.9 / 72.0 \\
+39 & uint8 & 39 & 82.9 / 64.6 & 83.5 / 76.3 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE communication
+\end{table}
+
+The full 381-point float32 vector contains 1,524 bytes. Using a 191-point grid and 8-bit upward quantization reduces it to 191 bytes, approximately eightfold (Table~\ref{tab:communication}). The pooled multiplier and resulting 81.9\% coverage and 60.2\degree\ width are unchanged. In the noise-specific calibration, the multiplier rises from 2.70 to 2.80, coverage from 82.6\% to 82.9\%, and width from 69.9\degree\ to 72.0\degree. The compressed representation preserves the reported pooled coverage and width and is slightly more conservative for the noise-specific operating point. A 96-byte vector gives pooled coverage of 82.5\% and width of 62.4\degree.
+
+The posterior filter takes 0.052~ms per frame on a single CPU thread in the recorded runtime benchmark. Relative to the 200~ms scoring interval, this corresponds to a processing-time ratio of approximately 0.00026. Computing the loss curves for one calibration room used in the runtime benchmark takes 58.6~ms, averaged over five runs; numerical threshold selection over 16 rooms takes 0.006~ms, averaged over 100 runs. These timings describe the added filtering and calibration operations. Acoustic inference, person detection, video decoding, and network communication are not included.
+
+\subsection{Component behavior and external operating limits}\label{sec:boundaries}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig4_boundaries.pdf}
+\caption{Transfer to real rotor noise and different recording sites. \textbf{a} Sequence-level MAE on seven AVQ recordings for SRP-PHAT acoustic and visual grid filters. Shading marks the four rotor-on sequences. The 90\degree\ reference is the expected circular absolute error of a uniformly random bearing. Only S1/seq4 contains two visible people; the other sequences contain one. \textbf{b} Fed-CRC coverage for all seven STARSS23 evaluation rooms at the pooled 80\% target. Dots represent rooms and short horizontal lines show site means.}
+\label{fig:boundaries}
+\end{figure}
+
+
+Removing the uniform reset increases the conventional visual filter's unperturbed MAE from 39.3\degree\ to 45.6\degree. The paired advantage of the complete filter is 6.30\degree\ ($p=0.031$). Removing the visual clutter floor raises MAE to 47.7\degree, although the paired interval remains broad ($p=0.094$). Removing the acoustic floor has a smaller effect. Table~\ref{tab:ablation} places these changes alongside classical tracking alternatives. The 0.6~s fixed-lag smoother reaches 38.9\degree, close to the causal G+V result, and the remaining classical comparisons do not establish a consistent advantage at the room level.
+
+\begin{table}[t]
+\caption{Conventional-filter comparisons under unperturbed conditions. MAE and 15\degree\ hit rate are recording-averaged. The paired difference is G+V minus the listed comparator, so a negative difference favors the complete causal visual filter. The fixed-lag smoother uses future observations. All tests are supplementary room-level comparisons.}
+\label{tab:ablation}
+\centering\small
+% BEGIN TABLE ablation
+% Unperturbed condition; delta is G+V minus comparator. Negative delta favours G+V. Hit threshold is 15 degrees.
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparator $m$ & MAE ($^\circ$) & Hit (\%) & $\Delta_{\mathrm{G+V}-m}$ ($^\circ$) & $p$ \\
+\midrule
+G+V & 39.3 & 54.8 & -- & -- \\
+G & 42.2 & 47.5 & $-2.98$ & 0.281 \\
+G+1 & 42.5 & 51.4 & $-3.22$ & 0.078 \\
+Raw SRP-PHAT & 41.9 & 49.3 & $-2.68$ & 0.469 \\
+Visual smoother (0.6 s) & 38.9 & 55.9 & $+0.38$ & 0.703 \\
+Audio smoother (0.6 s) & 40.6 & 49.7 & $-1.30$ & 0.703 \\
+G+V, no reset & 45.6 & 48.8 & $-6.30$ & 0.031 \\
+G+V, no visual floor & 47.7 & 49.9 & $-8.47$ & 0.094 \\
+G+V, no acoustic floor & 40.6 & 54.0 & $-1.35$ & 0.656 \\
+G+V, no reset or floors & 45.0 & 46.0 & $-5.77$ & 0.391 \\
+Kalman, acoustic only & 43.5 & 45.4 & $-4.20$ & 0.219 \\
+Kalman, nearest candidate & 41.9 & 48.6 & $-2.62$ & 0.328 \\
+Kalman, PDA & 42.6 & 49.3 & $-3.29$ & 0.266 \\
+Hard replacement ($30^\circ$) & 40.2 & 55.3 & $-0.89$ & 0.688 \\
+Hard replacement + Kalman & 42.5 & 50.3 & $-3.23$ & 0.266 \\
+G+V, YOLOX & 37.5 & 56.9 & $+1.79$ & 0.438 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+% END TABLE ablation
+\end{table}
+
+The development-room noise sweep shows that visual correction helps over a range of interference levels but does not recover accurate directions once the acoustic estimate becomes broadly unreliable. The pretrained network's MAE rises from 22.2\degree\ at $+30$~dB to 82.1\degree\ at $-10$~dB and 93.6\degree\ at $-20$~dB. The corresponding visual-correction gains are 2.12\degree, 1.70\degree, and 1.57\degree. These descriptive results indicate diminishing practical value at the most adverse levels, despite small numerical improvements.
+
+
+On AVQ, the three muted-rotor sequences have acoustic-only MAEs of 43.9\degree, 23.2\degree, and 27.5\degree; the visual filter reduces them to 21.7\degree, 12.7\degree, and 16.3\degree. With the rotors operating, acoustic-only errors range from 97.1\degree\ to 106.7\degree, and visual-filter errors remain between 82.4\degree\ and 97.0\degree\ (Fig.~\ref{fig:boundaries}). Most sequences contain one visible person, so this experiment chiefly assesses visual correction under changed sensing conditions rather than selection among many people. Its rotor-on results do not support accurate localization during these flight conditions.
+
+Site-specific calibration also reveals heterogeneity. At the pooled 80\% target, the five Tampere evaluation rooms have 86.6\% coverage with a mean width of 55.5\degree, whereas the two Tokyo rooms have 70.2\% coverage with a width of 71.8\degree. Point-error improvement under rotor noise is nevertheless present at both sites: the recording-weighted S+V effect is $-5.26\degree$ in Tokyo and $-3.19\degree$ in Tampere. Directional improvement and uncertainty calibration therefore need to be assessed separately.
+
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Why retained visual alternatives can help}
+
+The results support a specific role for vision: it supplies alternative spatial constraints when an acoustic front end remains informative but occasionally chooses the wrong bearing. A multi-candidate likelihood allows several people to remain plausible until combined with the acoustic observation. The visual floor preserves probability outside the detected boxes, while the reset prevents past estimates from excluding a newly active speaker. Together, these choices explain why a small post-processing layer can improve a pretrained localizer without adapting its weights. The component experiments support the reset mechanism most clearly; the wider intervals for other ablations leave their effect sizes less precisely determined.
+
+The activity-weighting result helps interpret the association problem. Image activity measures movement in a person's head region, which can arise from listening, gesturing, camera motion, or changes in illumination. It is consequently an imperfect surrogate for speech. The observed deterioration when these scores determine mixture weights suggests that concentrating probability on the most active candidate can amplify a misleading cue. Equal weighting still depends on the detector and candidate-retention stage, but it avoids using the activity score a second time to determine the relative strength of the retained likelihood modes. This complements richer audio-visual association methods~\cite{Ban2021Variational,Qian2022Concurrent} when identity and fine-grained speaking cues are unavailable.
+
+\subsection{What room-level calibration adds}
+
+Room-level calibration addresses a different error from point localization. Even a corrected bearing can have an overly concentrated posterior because the observation kernels do not capture all acoustic and visual failure modes. Averaging risk within rooms avoids treating each adjacent frame as a new environment, and the finite-sample correction makes calibration more conservative than empirical room averaging. The resulting coverage-width trade-off is operationally relevant: a wider arc can be tolerated by a downstream search procedure, but an arc covering most of the circle offers little directional guidance.
+
+The visual correction and calibration are connected through the shape of the same posterior. Under rotor interference, the visual information yields more accurate points and narrower arcs at a common nominal target. That comparison is useful even though the two methods do not have identical realized coverage. It suggests that improving the observation model can reduce the angular cost of risk calibration, whereas simply increasing an uncertainty multiplier can only widen the set. The absence of a comparable width benefit under occlusion is consistent with the loss of reliable visual constraints.
+
+The theoretical risk statement and the present empirical coverage answer distinct questions. Proposition~\ref{prop:crc} assumes exchangeable loss curves from a common fixed predictor and an adequate terminal set. In this study, the calibration pool includes rooms used during parameter selection and exploratory analysis, so its independence from development is imperfect. The Tokyo and Tampere coverage difference further indicates sensitivity to calibration composition; it does not identify a unique cause of that difference. A prospective study with a separately collected calibration pool, balanced by site, would provide a stronger test of the room-exchangeability model. The seven-room results here establish observed coverage on this holdout rather than uniform coverage for individual environments.
+
+\subsection{Deployment implications and remaining limits}
+
+The modest incremental runtime makes posterior correction a practical candidate for integration with existing localizers. Its computational advantage concerns the added filter, not the complete audio-visual pipeline. The detector, acoustic model, and synchronization path still determine system throughput and latency. Similarly, the compact integer vectors describe the data required by calibration; an operational secure-aggregation service would add cryptographic setup, dropout handling, and transmission costs. The additive loss representation facilitates that integration without demonstrating a complete private distributed deployment.
+
+The acoustic front end sets a clear limit on what this correction can achieve. Under strong self-noise, the posterior can be attracted to a visible person without enough acoustic evidence to identify the active source. The rotor-on AVQ errors illustrate this problem. Front-end enhancement, beamforming, or improved spatial modeling would need to restore informative acoustic bearings before the present visual update could provide reliable localization. Work on drone audition and acoustic deconvolution offers relevant complementary directions~\cite{Wang2022FlyingDrone,Liu2025SHDClean}.
+
+The evaluation also has limited scope. Seven rooms provide relatively coarse room-level inference, and only two come from Tokyo. The public acoustic model uses spatial training resources that may share Tampere environments with related STARSS recordings~\cite{Politis2022TAUSRIR,Politis2022STARSS22}; the separation imposed for this study does not establish complete independence from all upstream pretraining data. Improvements in the Tokyo subset reduce reliance on the potentially overlapping site, but the subset is too small to settle cross-site generalization. Finally, the metrics are conditional on known single-speaker activity. Joint activity detection, overlapping speakers, identity tracking, and disconnected angular prediction regions require additional modeling and evaluation.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We presented a training-free visual correction and room-level federated calibration method for panoramic speaker localization. Equal-weight visual candidates update a circular posterior that produces both a bearing estimate and an angular uncertainty arc. On seven held-out STARSS23 rooms, the correction reduces pretrained-network MAE by 4.15\degree\ under added rotor interference and raises the 15\degree\ hit rate by 9.4 percentage points. Temporal-filter controls, detector substitution, and activity-weighting comparisons characterize the source of the improvement.
+
+Aggregating room-level loss curves raises pooled empirical coverage to 81.9\% at an 80\% target, with a mean width of 60.2\degree. Upward integer encoding reduces the associated payload to 191 bytes per room at that operating point. Visual correction also narrows calibrated arcs under rotor noise, linking point accuracy to uncertainty resolution. The observed site differences and the failure under strong real rotor self-noise define the next requirements: independent multi-site calibration and acoustic front ends that remain informative on the operating platform.
+
+\backmatter
+
+\section*{Data and code availability}
+STARSS23 version 1.2.0 is available at \url{https://doi.org/10.5281/zenodo.23735039}. AVQ sequence data are distributed through \url{https://cis.eecs.qmul.ac.uk/projects/avq/}, and the separate rotor-noise recordings are available at \url{https://doi.org/10.5281/zenodo.4553667}. The pretrained acoustic model is described by Shimada et al.~\cite{Shimada2025OpenVocabulary}. The accompanying manuscript materials contain the tabulated result data and scripts used to generate the figures and tables.
+
+\bibliography{refs}
+
+\end{document}

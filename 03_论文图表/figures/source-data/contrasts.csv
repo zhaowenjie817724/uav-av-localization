@@ -1,0 +1,439 @@
+recording,room,comparison,condition,n,delta_deg
+mix001,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,1252.0,-3.4315602192973493
+mix001,room3,2 equal-candidate filter vs audio-only filter,clean,1252.0,8.59744408945687
+mix001,room3,"3 strong network + equal candidates vs strong network, clean",clean,1252.0,-4.245228954737921
+mix001,room3,4 equal-candidate filter vs single-candidate filter,clean,1252.0,24.265974440894567
+mix001,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,1252.0,-6.290253740791457
+mix001,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1252.0,-23.80191693290735
+mix002,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,354.0,-0.36838623517195707
+mix002,room17,2 equal-candidate filter vs audio-only filter,clean,354.0,-0.7316384180790974
+mix002,room17,"3 strong network + equal candidates vs strong network, clean",clean,354.0,-1.9250657051063023
+mix002,room17,4 equal-candidate filter vs single-candidate filter,clean,354.0,-2.8163841807909606
+mix002,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,354.0,-2.410740785996022
+mix002,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,354.0,3.211864406779661
+mix003,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,189.0,-12.162660387447067
+mix003,room26,2 equal-candidate filter vs audio-only filter,clean,189.0,3.783068783068782
+mix003,room26,"3 strong network + equal candidates vs strong network, clean",clean,189.0,-1.108842364131549
+mix003,room26,4 equal-candidate filter vs single-candidate filter,clean,189.0,22.88359788359789
+mix003,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,189.0,-9.76693569057313
+mix003,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,189.0,-22.238095238095237
+mix004,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1200.0,-8.733987653727413
+mix004,room17,2 equal-candidate filter vs audio-only filter,clean,1200.0,1.0758333333333345
+mix004,room17,"3 strong network + equal candidates vs strong network, clean",clean,1200.0,1.2212309774473957
+mix004,room17,4 equal-candidate filter vs single-candidate filter,clean,1200.0,-1.277500000000001
+mix004,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1200.0,-5.009097414143423
+mix004,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1200.0,0.10500000000000066
+mix005,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1062.0,-2.7288878152535556
+mix005,room17,2 equal-candidate filter vs audio-only filter,clean,1062.0,-3.7580037664783417
+mix005,room17,"3 strong network + equal candidates vs strong network, clean",clean,1062.0,-0.7029254057935167
+mix005,room17,4 equal-candidate filter vs single-candidate filter,clean,1062.0,-9.789077212806026
+mix005,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1062.0,-8.340620494028213
+mix005,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1062.0,3.6327683615819204
+mix006,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,189.0,-7.899413394284358
+mix006,room26,2 equal-candidate filter vs audio-only filter,clean,189.0,-18.25925925925926
+mix006,room26,"3 strong network + equal candidates vs strong network, clean",clean,189.0,-5.51994602660493
+mix006,room26,4 equal-candidate filter vs single-candidate filter,clean,189.0,-7.962962962962965
+mix006,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,189.0,-7.06680819743849
+mix006,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,189.0,4.201058201058201
+mix007,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,495.0,-10.248767090257523
+mix007,room1,2 equal-candidate filter vs audio-only filter,clean,495.0,-26.21010101010101
+mix007,room1,"3 strong network + equal candidates vs strong network, clean",clean,495.0,-5.740211390644911
+mix007,room1,4 equal-candidate filter vs single-candidate filter,clean,495.0,0.5373737373737364
+mix007,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,495.0,-4.971682736079292
+mix007,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,495.0,-0.05252525252525218
+mix009,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,855.0,-2.837125521421832
+mix009,room3,2 equal-candidate filter vs audio-only filter,clean,855.0,-4.7707602339181285
+mix009,room3,"3 strong network + equal candidates vs strong network, clean",clean,855.0,-3.17889552083609
+mix009,room3,4 equal-candidate filter vs single-candidate filter,clean,855.0,-0.8526315789473679
+mix009,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,855.0,-5.825578534179794
+mix009,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,855.0,0.025730994152046684
+mix010,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,1205.0,-4.181869312278401
+mix010,room3,2 equal-candidate filter vs audio-only filter,clean,1205.0,-4.970124481327802
+mix010,room3,"3 strong network + equal candidates vs strong network, clean",clean,1205.0,-2.654842732495659
+mix010,room3,4 equal-candidate filter vs single-candidate filter,clean,1205.0,-3.848132780082989
+mix010,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,1205.0,-6.061450449707157
+mix010,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1205.0,2.5435684647302903
+mix011,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,162.0,-4.212415046421389
+mix011,room26,2 equal-candidate filter vs audio-only filter,clean,162.0,-8.944444444444441
+mix011,room26,"3 strong network + equal candidates vs strong network, clean",clean,162.0,-9.243126543789556
+mix011,room26,4 equal-candidate filter vs single-candidate filter,clean,162.0,0.08641975308642291
+mix011,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,162.0,-5.4233355084094725
+mix011,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,162.0,-0.4320987654320998
+mix012,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,105.0,-10.042994280785898
+mix012,room26,2 equal-candidate filter vs audio-only filter,clean,105.0,-15.371428571428574
+mix012,room26,"3 strong network + equal candidates vs strong network, clean",clean,105.0,-5.62480066133239
+mix012,room26,4 equal-candidate filter vs single-candidate filter,clean,105.0,-53.4
+mix012,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,105.0,-3.8554723028759823
+mix012,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,105.0,36.095238095238095
+mix013,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,686.0,-1.2992774427501244
+mix013,room17,2 equal-candidate filter vs audio-only filter,clean,686.0,-2.695335276967931
+mix013,room17,"3 strong network + equal candidates vs strong network, clean",clean,686.0,0.20532927701645157
+mix013,room17,4 equal-candidate filter vs single-candidate filter,clean,686.0,-9.438775510204083
+mix013,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,686.0,-5.107206889687713
+mix013,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,686.0,7.752186588921282
+mix014,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,285.0,-10.43673389528022
+mix014,room25,2 equal-candidate filter vs audio-only filter,clean,285.0,-5.484210526315789
+mix014,room25,"3 strong network + equal candidates vs strong network, clean",clean,285.0,-8.94708221821649
+mix014,room25,4 equal-candidate filter vs single-candidate filter,clean,285.0,5.410526315789474
+mix014,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,285.0,4.772703162590267
+mix014,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,285.0,-4.747368421052632
+mix015,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,3.0,-0.1258548270500848
+mix015,room25,2 equal-candidate filter vs audio-only filter,clean,3.0,67.66666666666667
+mix015,room25,"3 strong network + equal candidates vs strong network, clean",clean,3.0,4.7341418284452255
+mix015,room25,4 equal-candidate filter vs single-candidate filter,clean,3.0,-56.00000000000001
+mix015,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,3.0,30.832018501070593
+mix015,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,3.0,56.00000000000001
+mix016,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,229.0,-2.444736098478844
+mix016,room25,2 equal-candidate filter vs audio-only filter,clean,229.0,-1.5371179039301315
+mix016,room25,"3 strong network + equal candidates vs strong network, clean",clean,229.0,-3.032092294959191
+mix016,room25,4 equal-candidate filter vs single-candidate filter,clean,229.0,-1.1703056768558946
+mix016,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,229.0,-3.8699742881058996
+mix016,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,229.0,1.19650655021834
+mix017,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,615.0,-11.182419046174923
+mix017,room1,2 equal-candidate filter vs audio-only filter,clean,615.0,-29.203252032520318
+mix017,room1,"3 strong network + equal candidates vs strong network, clean",clean,615.0,-2.051143823426922
+mix017,room1,4 equal-candidate filter vs single-candidate filter,clean,615.0,-1.039024390243901
+mix017,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,615.0,-12.9436826637746
+mix017,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,615.0,0.2829268292682914
+mix018,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,902.0,-1.2658356672455373
+mix018,room18,2 equal-candidate filter vs audio-only filter,clean,902.0,-1.614190687361421
+mix018,room18,"3 strong network + equal candidates vs strong network, clean",clean,902.0,-0.04714079046714159
+mix018,room18,4 equal-candidate filter vs single-candidate filter,clean,902.0,-12.682926829268295
+mix018,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,902.0,-2.0248900034716812
+mix018,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,902.0,10.383592017738358
+mix019,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,45.0,-3.2212975932446324
+mix019,room18,2 equal-candidate filter vs audio-only filter,clean,45.0,-2.0666666666666633
+mix019,room18,"3 strong network + equal candidates vs strong network, clean",clean,45.0,-0.4234516623843187
+mix019,room18,4 equal-candidate filter vs single-candidate filter,clean,45.0,0.06666666666667215
+mix019,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,45.0,-2.912996545255542
+mix019,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,45.0,-0.06666666666666714
+mix021,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,23.0,-16.44653456753563
+mix021,room26,2 equal-candidate filter vs audio-only filter,clean,23.0,-3.5652173913043437
+mix021,room26,"3 strong network + equal candidates vs strong network, clean",clean,23.0,-1.7722700484734906
+mix021,room26,4 equal-candidate filter vs single-candidate filter,clean,23.0,-1.4347826086956517
+mix021,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,23.0,-0.6481591035826644
+mix021,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,23.0,-0.782608695652173
+mix023,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,171.0,-4.9521491151056205
+mix023,room26,2 equal-candidate filter vs audio-only filter,clean,171.0,-10.830409356725148
+mix023,room26,"3 strong network + equal candidates vs strong network, clean",clean,171.0,-4.621975829445058
+mix023,room26,4 equal-candidate filter vs single-candidate filter,clean,171.0,15.75438596491228
+mix023,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,171.0,-3.78693463368529
+mix023,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,171.0,-16.82456140350877
+mix024,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,10.0,-19.107117506716026
+mix024,room26,2 equal-candidate filter vs audio-only filter,clean,9.0,-5.000000000000005
+mix024,room26,"3 strong network + equal candidates vs strong network, clean",clean,10.0,-2.327149448550201
+mix024,room26,4 equal-candidate filter vs single-candidate filter,clean,9.0,-12.66666666666667
+mix024,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,10.0,-13.882038810279772
+mix024,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,9.0,12.333333333333336
+mix025,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,236.0,3.7571892174733375
+mix025,room25,2 equal-candidate filter vs audio-only filter,clean,236.0,35.389830508474574
+mix025,room25,"3 strong network + equal candidates vs strong network, clean",clean,236.0,6.221268850879915
+mix025,room25,4 equal-candidate filter vs single-candidate filter,clean,236.0,-4.26271186440678
+mix025,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,236.0,11.6382238731184
+mix025,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,236.0,-1.2161016949152537
+mix026,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,671.0,-1.503510911727909
+mix026,room18,2 equal-candidate filter vs audio-only filter,clean,671.0,-0.48435171385991127
+mix026,room18,"3 strong network + equal candidates vs strong network, clean",clean,671.0,-0.7501628636402221
+mix026,room18,4 equal-candidate filter vs single-candidate filter,clean,671.0,-3.8658718330849484
+mix026,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,671.0,-6.524146658513203
+mix026,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,671.0,2.529061102831595
+mix027,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,106.0,-1.9128260577321932
+mix027,room25,2 equal-candidate filter vs audio-only filter,clean,106.0,-2.0943396226415114
+mix027,room25,"3 strong network + equal candidates vs strong network, clean",clean,106.0,-2.4646366108059734
+mix027,room25,4 equal-candidate filter vs single-candidate filter,clean,106.0,-0.792452830188679
+mix027,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,106.0,11.655310053171
+mix027,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,106.0,0.4811320754716979
+mix028,room11,"1 strong network + equal candidates vs strong network, rotor noise",noise,359.0,-0.02014692805495548
+mix028,room11,2 equal-candidate filter vs audio-only filter,clean,359.0,-5.688022284122562
+mix028,room11,"3 strong network + equal candidates vs strong network, clean",clean,359.0,0.0041958313515451685
+mix028,room11,4 equal-candidate filter vs single-candidate filter,clean,359.0,-0.15041782729805014
+mix028,room11,"5 baseline network + equal candidates vs baseline network, clean",clean,359.0,0.6648639039796455
+mix028,room11,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,359.0,-0.016713091922005444
+mix029,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,409.0,-0.9503839346158477
+mix029,room18,2 equal-candidate filter vs audio-only filter,clean,409.0,-2.635696821515895
+mix029,room18,"3 strong network + equal candidates vs strong network, clean",clean,409.0,1.057239837294569
+mix029,room18,4 equal-candidate filter vs single-candidate filter,clean,409.0,-4.669926650366747
+mix029,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,409.0,-3.939934017394286
+mix029,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,409.0,4.097799511002444
+mix030,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,836.0,-0.7269458016370801
+mix030,room18,2 equal-candidate filter vs audio-only filter,clean,836.0,-2.093301435406701
+mix030,room18,"3 strong network + equal candidates vs strong network, clean",clean,836.0,-0.9743691729279375
+mix030,room18,4 equal-candidate filter vs single-candidate filter,clean,836.0,-9.040669856459333
+mix030,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,836.0,-4.119366154716579
+mix030,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,836.0,5.941387559808614
+mix031,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,105.0,-13.955711385598333
+mix031,room26,2 equal-candidate filter vs audio-only filter,clean,105.0,-10.942857142857145
+mix031,room26,"3 strong network + equal candidates vs strong network, clean",clean,105.0,-8.5610442721927
+mix031,room26,4 equal-candidate filter vs single-candidate filter,clean,105.0,-0.3809523809523831
+mix031,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,105.0,-6.495369297881374
+mix031,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,105.0,-0.06666666666666424
+mix032,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,34.0,-0.3643067489611155
+mix032,room25,2 equal-candidate filter vs audio-only filter,clean,34.0,-29.49999999999999
+mix032,room25,"3 strong network + equal candidates vs strong network, clean",clean,34.0,12.041822365082925
+mix032,room25,4 equal-candidate filter vs single-candidate filter,clean,34.0,-42.6470588235294
+mix032,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,34.0,-2.3168034326605538
+mix032,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,34.0,38.70588235294116
+mix033,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,27.0,-9.855982690630025
+mix033,room26,2 equal-candidate filter vs audio-only filter,clean,27.0,27.444444444444443
+mix033,room26,"3 strong network + equal candidates vs strong network, clean",clean,27.0,-13.150985187428697
+mix033,room26,4 equal-candidate filter vs single-candidate filter,clean,27.0,3.444444444444443
+mix033,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,27.0,4.066691464361838
+mix033,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,27.0,-3.4444444444444438
+mix034,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1016.0,1.0475034366779334
+mix034,room17,2 equal-candidate filter vs audio-only filter,clean,1016.0,9.48228346456693
+mix034,room17,"3 strong network + equal candidates vs strong network, clean",clean,1016.0,2.401022827581421
+mix034,room17,4 equal-candidate filter vs single-candidate filter,clean,1016.0,-3.5698818897637787
+mix034,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1016.0,-4.603553158610081
+mix034,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1016.0,1.9202755905511815
+mix035,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,162.0,-16.11587140587603
+mix035,room26,2 equal-candidate filter vs audio-only filter,clean,162.0,2.80246913580247
+mix035,room26,"3 strong network + equal candidates vs strong network, clean",clean,162.0,-15.380168849336876
+mix035,room26,4 equal-candidate filter vs single-candidate filter,clean,162.0,4.956790123456791
+mix035,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,162.0,-1.6593876197494597
+mix035,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,162.0,-4.820987654320988
+mix036,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,150.0,5.373923120329525
+mix036,room25,2 equal-candidate filter vs audio-only filter,clean,150.0,35.42666666666667
+mix036,room25,"3 strong network + equal candidates vs strong network, clean",clean,150.0,-1.222720235368106
+mix036,room25,4 equal-candidate filter vs single-candidate filter,clean,150.0,-1.4000000000000006
+mix036,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,150.0,5.662509214670852
+mix036,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,150.0,0.5600000000000013
+mix037,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,244.0,-7.31515264913291
+mix037,room26,2 equal-candidate filter vs audio-only filter,clean,244.0,-10.381147540983607
+mix037,room26,"3 strong network + equal candidates vs strong network, clean",clean,244.0,-5.622611251207724
+mix037,room26,4 equal-candidate filter vs single-candidate filter,clean,244.0,2.795081967213115
+mix037,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,244.0,-4.542693551982365
+mix037,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,244.0,-4.389344262295083
+mix038,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,197.0,-1.7254059956910646
+mix038,room26,2 equal-candidate filter vs audio-only filter,clean,197.0,6.243654822335025
+mix038,room26,"3 strong network + equal candidates vs strong network, clean",clean,197.0,-0.7068761949514734
+mix038,room26,4 equal-candidate filter vs single-candidate filter,clean,197.0,2.19796954314721
+mix038,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,197.0,-6.228598115196529
+mix038,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,197.0,-4.208121827411167
+mix039,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,357.0,2.829747826787451
+mix039,room25,2 equal-candidate filter vs audio-only filter,clean,357.0,-8.969187675070028
+mix039,room25,"3 strong network + equal candidates vs strong network, clean",clean,357.0,0.9339789845532331
+mix039,room25,4 equal-candidate filter vs single-candidate filter,clean,357.0,4.602240896358542
+mix039,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,357.0,4.58267825505301
+mix039,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,357.0,-4.400560224089634
+mix040,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,474.0,-6.105189665946184
+mix040,room1,2 equal-candidate filter vs audio-only filter,clean,474.0,-19.907172995780584
+mix040,room1,"3 strong network + equal candidates vs strong network, clean",clean,474.0,-0.8363832831952128
+mix040,room1,4 equal-candidate filter vs single-candidate filter,clean,474.0,-4.481012658227846
+mix040,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,474.0,-4.6723268811189556
+mix040,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,474.0,4.504219409282698
+mix042,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,504.0,0.7106265888756872
+mix042,room17,2 equal-candidate filter vs audio-only filter,clean,504.0,-2.134920634920634
+mix042,room17,"3 strong network + equal candidates vs strong network, clean",clean,504.0,1.1692131715187843
+mix042,room17,4 equal-candidate filter vs single-candidate filter,clean,504.0,-4.926587301587302
+mix042,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,504.0,-3.1141170308079915
+mix042,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,504.0,4.055555555555556
+mix043,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,82.0,-3.268792043227457
+mix043,room26,2 equal-candidate filter vs audio-only filter,clean,82.0,-9.878048780487806
+mix043,room26,"3 strong network + equal candidates vs strong network, clean",clean,82.0,-5.841568678021176
+mix043,room26,4 equal-candidate filter vs single-candidate filter,clean,82.0,-3.1097560975609753
+mix043,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,82.0,0.11772925670991748
+mix043,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,82.0,0.463414634146342
+mix044,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,147.0,-2.2434851757677037
+mix044,room26,2 equal-candidate filter vs audio-only filter,clean,147.0,-6.326530612244898
+mix044,room26,"3 strong network + equal candidates vs strong network, clean",clean,147.0,-0.35480312278874176
+mix044,room26,4 equal-candidate filter vs single-candidate filter,clean,147.0,3.020408163265306
+mix044,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,147.0,-2.556664543972128
+mix044,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,147.0,-2.857142857142857
+mix045,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,334.0,-0.26091901946951285
+mix045,room25,2 equal-candidate filter vs audio-only filter,clean,334.0,0.2574850299401201
+mix045,room25,"3 strong network + equal candidates vs strong network, clean",clean,334.0,-1.4028152114945807
+mix045,room25,4 equal-candidate filter vs single-candidate filter,clean,334.0,0.4550898203592811
+mix045,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,334.0,0.14535205639998935
+mix045,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,334.0,-0.4131736526946106
+mix046,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,198.0,-1.6174891995548173
+mix046,room18,2 equal-candidate filter vs audio-only filter,clean,198.0,1.0858585858585852
+mix046,room18,"3 strong network + equal candidates vs strong network, clean",clean,198.0,-2.3355543625197215
+mix046,room18,4 equal-candidate filter vs single-candidate filter,clean,198.0,3.1010101010101
+mix046,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,198.0,1.486599129814669
+mix046,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,198.0,-1.4090909090909096
+mix047,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1424.0,-3.6929929193446585
+mix047,room17,2 equal-candidate filter vs audio-only filter,clean,1424.0,-6.29705056179775
+mix047,room17,"3 strong network + equal candidates vs strong network, clean",clean,1424.0,-0.4475698914072177
+mix047,room17,4 equal-candidate filter vs single-candidate filter,clean,1424.0,-1.8588483146067396
+mix047,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1424.0,-5.9473730680083605
+mix047,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1424.0,-0.052668539325845254
+mix048,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,753.0,-8.544186546623823
+mix048,room1,2 equal-candidate filter vs audio-only filter,clean,753.0,-31.51394422310757
+mix048,room1,"3 strong network + equal candidates vs strong network, clean",clean,753.0,-2.6993342950868877
+mix048,room1,4 equal-candidate filter vs single-candidate filter,clean,753.0,2.1912350597609573
+mix048,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,753.0,-11.119669898214845
+mix048,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,753.0,-2.2164674634794164
+mix049,room11,"1 strong network + equal candidates vs strong network, rotor noise",noise,1235.0,7.324678473937905
+mix049,room11,2 equal-candidate filter vs audio-only filter,clean,1235.0,12.22834008097167
+mix049,room11,"3 strong network + equal candidates vs strong network, clean",clean,1235.0,6.783846524313077
+mix049,room11,4 equal-candidate filter vs single-candidate filter,clean,1235.0,-2.0137651821862352
+mix049,room11,"5 baseline network + equal candidates vs baseline network, clean",clean,1235.0,-0.6451909522896145
+mix049,room11,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1235.0,0.6680161943319842
+mix050,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,74.0,-0.7267838960200725
+mix050,room25,2 equal-candidate filter vs audio-only filter,clean,74.0,15.027027027027021
+mix050,room25,"3 strong network + equal candidates vs strong network, clean",clean,74.0,-1.5562630801562056
+mix050,room25,4 equal-candidate filter vs single-candidate filter,clean,74.0,-13.540540540540533
+mix050,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,74.0,-0.9200526114092802
+mix050,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,74.0,5.9189189189189175
+mix051,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1291.0,-2.930151456967948
+mix051,room17,2 equal-candidate filter vs audio-only filter,clean,1291.0,-3.31138652207591
+mix051,room17,"3 strong network + equal candidates vs strong network, clean",clean,1291.0,-0.7906823125661049
+mix051,room17,4 equal-candidate filter vs single-candidate filter,clean,1291.0,-7.820294345468629
+mix051,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1291.0,-5.1241449781072355
+mix051,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1291.0,5.693261037955073
+mix052,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,359.0,-6.301717535779739
+mix052,room17,2 equal-candidate filter vs audio-only filter,clean,359.0,-6.2144846796657385
+mix052,room17,"3 strong network + equal candidates vs strong network, clean",clean,359.0,-6.883598267412583
+mix052,room17,4 equal-candidate filter vs single-candidate filter,clean,359.0,-9.98050139275766
+mix052,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,359.0,-7.312094458302643
+mix052,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,359.0,7.665738161559888
+mix053,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,270.0,-0.7090963050941568
+mix053,room25,2 equal-candidate filter vs audio-only filter,clean,270.0,-14.214814814814815
+mix053,room25,"3 strong network + equal candidates vs strong network, clean",clean,270.0,-8.081191241814562
+mix053,room25,4 equal-candidate filter vs single-candidate filter,clean,270.0,0.38518518518518474
+mix053,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,270.0,-1.6924735133320323
+mix053,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,270.0,-0.7481481481481473
+mix054,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,230.0,-2.9915319696790603
+mix054,room18,2 equal-candidate filter vs audio-only filter,clean,230.0,-1.9999999999999978
+mix054,room18,"3 strong network + equal candidates vs strong network, clean",clean,230.0,-1.4841488187287855
+mix054,room18,4 equal-candidate filter vs single-candidate filter,clean,230.0,-6.773913043478265
+mix054,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,230.0,-6.538038826872158
+mix054,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,230.0,5.934782608695656
+mix055,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,91.0,-13.103016914137223
+mix055,room25,2 equal-candidate filter vs audio-only filter,clean,91.0,-1.6263736263736233
+mix055,room25,"3 strong network + equal candidates vs strong network, clean",clean,91.0,-3.5270955316640844
+mix055,room25,4 equal-candidate filter vs single-candidate filter,clean,91.0,10.054945054945053
+mix055,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,91.0,0.8659930426074246
+mix055,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,91.0,-10.054945054945053
+mix056,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,795.0,-1.7256836433988068
+mix056,room18,2 equal-candidate filter vs audio-only filter,clean,795.0,-0.8591194968553445
+mix056,room18,"3 strong network + equal candidates vs strong network, clean",clean,795.0,-0.5368328826857056
+mix056,room18,4 equal-candidate filter vs single-candidate filter,clean,795.0,-5.865408805031446
+mix056,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,795.0,-2.5311397820668162
+mix056,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,795.0,3.016352201257862
+mix057,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,397.0,-3.894455272557877
+mix057,room18,2 equal-candidate filter vs audio-only filter,clean,397.0,1.760705289672545
+mix057,room18,"3 strong network + equal candidates vs strong network, clean",clean,397.0,-2.7886543801752084
+mix057,room18,4 equal-candidate filter vs single-candidate filter,clean,397.0,4.00251889168766
+mix057,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,397.0,-0.331584469295518
+mix057,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,397.0,-2.4685138539042826
+mix058,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,841.0,-3.066728183410572
+mix058,room18,2 equal-candidate filter vs audio-only filter,clean,841.0,-8.344827586206891
+mix058,room18,"3 strong network + equal candidates vs strong network, clean",clean,841.0,-4.56280601918341
+mix058,room18,4 equal-candidate filter vs single-candidate filter,clean,841.0,-6.346016646848987
+mix058,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,841.0,-7.320886383916371
+mix058,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,841.0,3.076099881093935
+mix059,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,714.0,-0.9675168107858458
+mix059,room17,2 equal-candidate filter vs audio-only filter,clean,714.0,-5.141456582633057
+mix059,room17,"3 strong network + equal candidates vs strong network, clean",clean,714.0,0.8539410071773982
+mix059,room17,4 equal-candidate filter vs single-candidate filter,clean,714.0,-2.6358543417366946
+mix059,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,714.0,-10.810693830370957
+mix059,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,714.0,0.7044817927170869
+mix061,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,742.0,-1.648303642030311
+mix061,room3,2 equal-candidate filter vs audio-only filter,clean,742.0,-1.16981132075471
+mix061,room3,"3 strong network + equal candidates vs strong network, clean",clean,742.0,0.6614231239372711
+mix061,room3,4 equal-candidate filter vs single-candidate filter,clean,742.0,-1.9501347708894876
+mix061,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,742.0,-0.24672563917029947
+mix061,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,742.0,1.3018867924528306
+mix062,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,87.0,-3.20802631445432
+mix062,room17,2 equal-candidate filter vs audio-only filter,clean,87.0,-0.7471264367816088
+mix062,room17,"3 strong network + equal candidates vs strong network, clean",clean,87.0,-0.616902953289888
+mix062,room17,4 equal-candidate filter vs single-candidate filter,clean,87.0,0.3678160919540221
+mix062,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,87.0,-6.192166264178648
+mix062,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,87.0,-0.1724137931034472
+mix063,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,180.0,-4.303041867999279
+mix063,room26,2 equal-candidate filter vs audio-only filter,clean,180.0,-34.922222222222224
+mix063,room26,"3 strong network + equal candidates vs strong network, clean",clean,180.0,-0.8535618778443167
+mix063,room26,4 equal-candidate filter vs single-candidate filter,clean,180.0,-8.988888888888887
+mix063,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,180.0,-3.636569928679252
+mix063,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,180.0,6.3777777777777755
+mix064,room18,"1 strong network + equal candidates vs strong network, rotor noise",noise,298.0,-2.1855956589196603
+mix064,room18,2 equal-candidate filter vs audio-only filter,clean,298.0,-5.865771812080537
+mix064,room18,"3 strong network + equal candidates vs strong network, clean",clean,298.0,-1.6485595817034955
+mix064,room18,4 equal-candidate filter vs single-candidate filter,clean,298.0,-11.63758389261745
+mix064,room18,"5 baseline network + equal candidates vs baseline network, clean",clean,298.0,-3.7415101357120797
+mix064,room18,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,298.0,8.85234899328859
+mix065,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,378.0,-1.049937888674948
+mix065,room25,2 equal-candidate filter vs audio-only filter,clean,378.0,-4.042328042328044
+mix065,room25,"3 strong network + equal candidates vs strong network, clean",clean,378.0,-1.0895253008157129
+mix065,room25,4 equal-candidate filter vs single-candidate filter,clean,378.0,6.198412698412699
+mix065,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,378.0,1.4955100307578881
+mix065,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,378.0,-5.420634920634921
+mix066,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,673.0,-2.9730921697085644
+mix066,room3,2 equal-candidate filter vs audio-only filter,clean,673.0,-6.019316493313521
+mix066,room3,"3 strong network + equal candidates vs strong network, clean",clean,673.0,-1.5525012021123719
+mix066,room3,4 equal-candidate filter vs single-candidate filter,clean,673.0,-4.641901931649332
+mix066,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,673.0,0.07317291593172892
+mix066,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,673.0,2.75334323922734
+mix067,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,483.0,-10.564364890877647
+mix067,room1,2 equal-candidate filter vs audio-only filter,clean,483.0,-33.04554865424431
+mix067,room1,"3 strong network + equal candidates vs strong network, clean",clean,483.0,-4.11086905486293
+mix067,room1,4 equal-candidate filter vs single-candidate filter,clean,483.0,-2.1345755693581774
+mix067,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,483.0,-11.31562294239791
+mix067,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,483.0,0.2732919254658392
+mix068,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,234.0,-8.257418839245096
+mix068,room25,2 equal-candidate filter vs audio-only filter,clean,234.0,-2.4017094017094016
+mix068,room25,"3 strong network + equal candidates vs strong network, clean",clean,234.0,-9.439101436383586
+mix068,room25,4 equal-candidate filter vs single-candidate filter,clean,234.0,-0.6367521367521372
+mix068,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,234.0,-7.928338629929993
+mix068,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,234.0,0.1666666666666671
+mix069,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,897.0,0.3224375887665706
+mix069,room3,2 equal-candidate filter vs audio-only filter,clean,897.0,-0.21293199554069087
+mix069,room3,"3 strong network + equal candidates vs strong network, clean",clean,897.0,0.7940085994095635
+mix069,room3,4 equal-candidate filter vs single-candidate filter,clean,897.0,-2.4035674470457082
+mix069,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,897.0,-4.473821364916469
+mix069,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,897.0,2.3522853957636567
+mix070,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,298.0,7.122452087692471
+mix070,room25,2 equal-candidate filter vs audio-only filter,clean,298.0,4.959731543624161
+mix070,room25,"3 strong network + equal candidates vs strong network, clean",clean,298.0,-0.31534205373569335
+mix070,room25,4 equal-candidate filter vs single-candidate filter,clean,298.0,2.063758389261745
+mix070,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,298.0,6.006607986024889
+mix070,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,298.0,-2.365771812080537
+mix071,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,2.0,-5.295837814658654
+mix071,room26,2 equal-candidate filter vs audio-only filter,clean,2.0,10.499999999999996
+mix071,room26,"3 strong network + equal candidates vs strong network, clean",clean,2.0,-4.040063674934299
+mix071,room26,4 equal-candidate filter vs single-candidate filter,clean,2.0,3.0000000000000044
+mix071,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,2.0,4.677645644762264
+mix071,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,2.0,0.0
+mix072,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,50.0,-9.772021687344324
+mix072,room26,2 equal-candidate filter vs audio-only filter,clean,50.0,1.7999999999999974
+mix072,room26,"3 strong network + equal candidates vs strong network, clean",clean,50.0,1.9233495581287228
+mix072,room26,4 equal-candidate filter vs single-candidate filter,clean,50.0,-0.8399999999999985
+mix072,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,50.0,-2.6370263755601884
+mix072,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,50.0,1.3799999999999997
+mix073,room25,"1 strong network + equal candidates vs strong network, rotor noise",noise,343.0,-0.48351683459860667
+mix073,room25,2 equal-candidate filter vs audio-only filter,clean,343.0,6.166180758017493
+mix073,room25,"3 strong network + equal candidates vs strong network, clean",clean,343.0,-0.01137850161709482
+mix073,room25,4 equal-candidate filter vs single-candidate filter,clean,343.0,2.160349854227405
+mix073,room25,"5 baseline network + equal candidates vs baseline network, clean",clean,343.0,4.547795232121351
+mix073,room25,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,343.0,-2.239067055393586
+mix075,room11,"1 strong network + equal candidates vs strong network, rotor noise",noise,795.0,-5.892694667250883
+mix075,room11,2 equal-candidate filter vs audio-only filter,clean,795.0,-14.913207547169812
+mix075,room11,"3 strong network + equal candidates vs strong network, clean",clean,795.0,-6.2715833164113945
+mix075,room11,4 equal-candidate filter vs single-candidate filter,clean,795.0,1.6553459119496858
+mix075,room11,"5 baseline network + equal candidates vs baseline network, clean",clean,795.0,1.030196138151915
+mix075,room11,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,795.0,-3.511949685534592
+mix076,room17,"1 strong network + equal candidates vs strong network, rotor noise",noise,1079.0,0.774778387998492
+mix076,room17,2 equal-candidate filter vs audio-only filter,clean,1079.0,-2.178869323447636
+mix076,room17,"3 strong network + equal candidates vs strong network, clean",clean,1079.0,2.5168176403604514
+mix076,room17,4 equal-candidate filter vs single-candidate filter,clean,1079.0,-10.047265987025026
+mix076,room17,"5 baseline network + equal candidates vs baseline network, clean",clean,1079.0,1.1040103001353925
+mix076,room17,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,1079.0,4.206672845227063
+mix077,room26,"1 strong network + equal candidates vs strong network, rotor noise",noise,50.0,-9.48428469228529
+mix077,room26,2 equal-candidate filter vs audio-only filter,clean,50.0,-11.38
+mix077,room26,"3 strong network + equal candidates vs strong network, clean",clean,50.0,-0.8140326797618981
+mix077,room26,4 equal-candidate filter vs single-candidate filter,clean,50.0,-0.19999999999999715
+mix077,room26,"5 baseline network + equal candidates vs baseline network, clean",clean,50.0,-1.3071921666490485
+mix077,room26,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,50.0,2.659999999999997
+mix078,room3,"1 strong network + equal candidates vs strong network, rotor noise",noise,363.0,-2.033799364490892
+mix078,room3,2 equal-candidate filter vs audio-only filter,clean,363.0,-3.842975206611569
+mix078,room3,"3 strong network + equal candidates vs strong network, clean",clean,363.0,-0.27543357176506866
+mix078,room3,4 equal-candidate filter vs single-candidate filter,clean,363.0,-1.2369146005509646
+mix078,room3,"5 baseline network + equal candidates vs baseline network, clean",clean,363.0,-6.053880384959515
+mix078,room3,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,363.0,-0.6942148760330571
+mix079,room1,"1 strong network + equal candidates vs strong network, rotor noise",noise,338.0,-11.495502592868784
+mix079,room1,2 equal-candidate filter vs audio-only filter,clean,338.0,-12.834319526627219
+mix079,room1,"3 strong network + equal candidates vs strong network, clean",clean,338.0,-5.11991442213766
+mix079,room1,4 equal-candidate filter vs single-candidate filter,clean,338.0,-1.6952662721893463
+mix079,room1,"5 baseline network + equal candidates vs baseline network, clean",clean,338.0,-1.9713377671852772
+mix079,room1,soft weighting vs equal candidates (pre-specified check of a negative transfer),clean,338.0,0.7159763313609451
